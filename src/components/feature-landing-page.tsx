@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
 import { serviceImages } from "@/lib/media";
-import { breadcrumbJsonLd, faqJsonLd, serializeJsonLd, siteName, siteOrigin } from "@/lib/site";
+import { breadcrumbJsonLd, faqJsonLd, serializeJsonLd, siteName, siteOrigin, webPageJsonLd } from "@/lib/site";
 
 type Faq = { question: string; answer: string };
 type LandingLink = { href: string; label: string };
@@ -40,6 +40,19 @@ export function FeatureLandingPage({ content }: { content: FeatureLandingContent
 
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            webPageJsonLd({
+              path: content.path,
+              title: `${content.title} | ${siteName}`,
+              description: content.lead,
+              imagePath: content.image ?? serviceImages.software,
+            }),
+          ),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceJsonLd) }}

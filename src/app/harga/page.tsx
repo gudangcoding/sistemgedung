@@ -2,23 +2,53 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
 import { applicationPlans, bundlePlans, serverPlans, supportPlans } from "@/content/pricing";
+import { appImages } from "@/lib/media";
+import { breadcrumbJsonLd, serializeJsonLd, siteName } from "@/lib/site";
+
+const pageTitle = "Rincian Harga Paket Aplikasi, VPS & Support Gedung";
+const pageDescription =
+  "Lihat estimasi harga lisensi aplikasi building management, VPS, paket lengkap, dan dukungan teknisi beserta ketentuan penggunaannya.";
 
 export const metadata: Metadata = {
-  title: "Rincian Harga Paket Aplikasi, VPS & Support Gedung",
-  description: "Lihat estimasi harga lisensi aplikasi building management, VPS, paket lengkap, dan dukungan teknisi beserta ketentuan penggunaannya.",
+  title: pageTitle,
+  description: pageDescription,
   alternates: { canonical: "/harga" },
   openGraph: {
-    title: "Rincian Harga Paket Aplikasi, VPS & Support Gedung",
-    description: "Lihat estimasi harga lisensi aplikasi building management, VPS, paket lengkap, dan dukungan teknisi beserta ketentuan penggunaannya.",
+    type: "website",
+    locale: "id_ID",
+    siteName,
+    title: `${pageTitle} | ${siteName}`,
+    description: pageDescription,
     url: "/harga",
+    images: [{ url: appImages.webPortal, width: 1600, height: 893, alt: pageTitle }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${pageTitle} | ${siteName}`,
+    description: pageDescription,
+    images: [appImages.webPortal],
   },
 };
 
 export default function PricingPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd([
+              { name: "Beranda", path: "/" },
+              { name: "Paket & harga", path: "/harga" },
+            ]),
+          ),
+        }}
+      />
       <section className="pricing-hero">
         <div className="container">
+          <div className="article-breadcrumb">
+            <Link href="/">Beranda</Link><span>/</span><span>Paket &amp; harga</span>
+          </div>
           <Eyebrow>HARGA APLIKASI & LAYANAN</Eyebrow>
           <h1>Rincian harga.<br /><span>Pilih paket sesuai kebutuhan.</span></h1>
           <p className="pricing-intro">Bandingkan estimasi lisensi aplikasi, VPS, dukungan teknisi, dan paket lengkap untuk kebutuhan pengelolaan gedung.</p>

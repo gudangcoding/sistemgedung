@@ -1,10 +1,12 @@
 export type Article = {
   slug: string;
+  imageSlug?: string;
   category: string;
   title: string;
   summary: string;
   readTime: string;
   keywords?: string[];
+  relatedSolutions?: { href: string; label: string }[];
   sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
 };
 
@@ -216,6 +218,308 @@ export const articles: Article[] = [
         paragraphs: [
           "Saat membandingkan vendor software apartemen dan kondominium, minta demo berdasarkan skenario kerja properti Anda. Perjelas migrasi, akses data, backup, pelatihan, dukungan, dan proses perubahan fitur.",
           "Implementasi dapat dimulai dari satu alur, lalu diuji dengan staf dan penghuni perwakilan sebelum diperluas. SistemGedung dapat membahas kebutuhan aplikasi dan dukungan operasional; fitur, integrasi, dan estimasi biaya harus dikonfirmasi setelah asesmen.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "apa-itu-building-management-system",
+    imageSlug: "memilih-aplikasi-building-management",
+    category: "PANDUAN DASAR",
+    title: "Apa itu Building Management System? Pengertian, modul, dan cara kerjanya",
+    summary: "Memahami konsep Building Management System (BMS) berbasis operasional untuk mengelola unit, tenant, billing IPL, keluhan, aset, dan teknisi.",
+    readTime: "6 menit",
+    keywords: [
+      "apa itu building management system",
+      "pengertian building management system",
+      "aplikasi building management",
+      "sistem informasi manajemen gedung",
+    ],
+    relatedSolutions: [
+      { href: "/aplikasi-building-management", label: "Aplikasi building management" },
+      { href: "/software-building-management", label: "Software building management" },
+    ],
+    sections: [
+      {
+        heading: "Pengertian Building Management System dalam konteks operasional properti",
+        paragraphs: [
+          "Dalam pengelolaan apartemen dan gedung perkantoran, Building Management System (BMS) merujuk pada sistem informasi terpadu yang membantu pengelola menjalankan pekerjaan harian secara digital. Berbeda dengan spreadsheet yang terpisah per divisi, BMS menghubungkan data unit, penghuni atau tenant, penagihan iuran, keluhan, hingga pekerjaan tim lapangan dalam satu basis data.",
+          "Di Indonesia, istilah ini juga sering dipakai bersamaan dengan aplikasi manajemen gedung atau software building management, khususnya untuk kebutuhan koordinasi antara kantor pengelola, tim engineering, housekeeping, security, dan penghuni.",
+        ],
+      },
+      {
+        heading: "Modul inti yang umumnya ada di dalam BMS modern",
+        paragraphs: [
+          "Agar siklus operasional gedung tidak terputus, sistem informasi manajemen gedung biasanya mencakup modul yang saling terhubung berikut:",
+        ],
+        bullets: [
+          "Tenancy & Unit: pencatatan data tower, lantai, unit, pemilik, penyewa, masa kontrak, dan deposit.",
+          "Billing & Utilitas: perhitungan tagihan IPL, pencatatan meter air dan listrik, serta pelacakan pembayaran.",
+          "Keluhan & Work Order: penerimaan tiket dari tenant yang langsung diteruskan menjadi perintah kerja teknisi.",
+          "Aset & Preventive Maintenance: daftar peralatan MEP gedung beserta jadwal pemeriksaan rutin.",
+          "Portal Tenant & Aplikasi Lapangan: kanal mandiri bagi penghuni dan antarmuka mobile untuk petugas.",
+        ],
+      },
+      {
+        heading: "Bagaimana modul-modul tersebut saling terhubung?",
+        paragraphs: [
+          "Kekuatan utama aplikasi building management terletak pada keterkaitan datanya. Ketika data unit dan penghuni sudah tercatat di modul tenancy, tim billing tidak perlu mengetik ulang daftar penghuni saat menerbitkan tagihan IPL. Begitu pula ketika penghuni melapor kebocoran dari portal tenant, sistem langsung mengetahui lokasi unitnya dan menerbitkan work order ke teknisi.",
+          "Setelah teknisi menyelesaikan pekerjaan dan menutup checklist di lapangan, riwayat perbaikan otomatis menempel pada profil unit maupun kartu aset terkait.",
+        ],
+      },
+      {
+        heading: "Kapan pengelola gedung perlu beralih ke BMS?",
+        paragraphs: [
+          "Tanda paling jelas adalah ketika tim admin kewalahan merekap tagihan bulanan, laporan keluhan sering tenggelam di grup WhatsApp, atau riwayat perbaikan aset tidak bisa ditelusuri saat rapat P3SRS dan audit manajemen. Dengan sistem yang sudah live dan opsi white-label, pengelola dapat mulai dari demo nyata lalu menerapkan modul secara bertahap.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "perbedaan-bms-dan-property-management-system",
+    imageSlug: "jasa-pembuatan-aplikasi-building-management",
+    category: "PERBANDINGAN SISTEM",
+    title: "Perbedaan BMS dan Property Management System (PMS) untuk pengelola gedung",
+    summary: "Pahami fokus masing-masing istilah agar tidak salah memilih antara software administrasi tenant, operasional engineering, atau sistem terpadu.",
+    readTime: "6 menit",
+    keywords: [
+      "perbedaan BMS dan Property Management System",
+      "building management system vs property management system",
+      "software manajemen properti",
+      "aplikasi manajemen gedung",
+    ],
+    relatedSolutions: [
+      { href: "/aplikasi-manajemen-gedung", label: "Aplikasi manajemen gedung" },
+      { href: "/solusi/apartemen", label: "Software property management apartemen" },
+    ],
+    sections: [
+      {
+        heading: "Mengapa dua istilah ini sering tertukar di Indonesia?",
+        paragraphs: [
+          "Di lapangan, vendor maupun pengelola apartemen sering menggunakan istilah Building Management System (BMS) dan Property Management System (PMS) secara bergantian. Padahal secara penekanan operasional, keduanya punya titik berat yang sedikit berbeda.",
+          "Memahami perbedaan ini membantu tim pengadaan memilih aplikasi yang benar-benar memecahkan masalah di gedung, bukan hanya membeli modul administrasi sementara tim teknik masih memakai kertas.",
+        ],
+      },
+      {
+        heading: "Fokus Property Management System (PMS)",
+        paragraphs: [
+          "PMS berfokus pada sisi komersial, penghunian, dan administrasi properti: data kepemilikan atau sewa unit, perpanjangan kontrak tenant, perhitungan IPL atau sewa, penerbitan invoice, pembayaran, dan komunikasi penghuni.",
+          "Pada bangunan komersial atau apartemen yang dikelola pengelola profesional, PMS membantu memastikan pendapatan iuran dan piutang unit tercatat rapi.",
+        ],
+      },
+      {
+        heading: "Fokus Building Management System (BMS) Operasional",
+        paragraphs: [
+          "BMS operasional menekankan kesiapan fisik dan layanan harian gedung: penanganan keluhan penghuni, work order tim engineering, checklist preventive maintenance aset MEP (lift, chiller, genset, pompa), inspeksi housekeeping, dan patroli security.",
+          "Di gedung bertingkat yang ramai penghuni atau tenant korporat, keterlambatan tindak lanjut teknis langsung memengaruhi kenyamanan serta reputasi pengelola.",
+        ],
+      },
+      {
+        heading: "Mengapa gedung modern membutuhkan keduanya dalam satu sistem?",
+        paragraphs: [
+          "Memisahkan PMS dan BMS ke dua vendor berbeda sering menimbulkan duplikasi data unit dan tenant. Pendekatan yang lebih efisien adalah memilih platform terintegrasi seperti SistemGedung, yang menggabungkan tenancy, billing IPL, dan portal tenant dengan work order engineering, aset, housekeeping, serta security dalam satu alur.",
+        ],
+        bullets: [
+          "Satu master data unit dan tenant untuk billing sekaligus layanan teknis.",
+          "Penghuni memakai satu portal untuk tagihan dan keluhan.",
+          "Opsi white-label dan custom modul bila perusahaan memiliki SOP khusus.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cara-mengelola-tagihan-ipl-apartemen",
+    imageSlug: "biaya-aplikasi-manajemen-gedung",
+    category: "KEUANGAN & BILLING",
+    title: "Cara mengelola tagihan IPL apartemen dari data unit hingga rekonsiliasi",
+    summary: "Langkah praktis menyusun siklus penagihan IPL, air, listrik, validasi meter, pembayaran QRIS/VA, dan pelaporan tunggakan unit.",
+    readTime: "7 menit",
+    keywords: [
+      "cara mengelola tagihan IPL apartemen",
+      "sistem billing apartemen",
+      "aplikasi tagihan IPL apartemen",
+      "penagihan IPL dan utilitas apartemen",
+    ],
+    relatedSolutions: [
+      { href: "/sistem-billing-apartemen", label: "Sistem billing apartemen" },
+      { href: "/fitur/tagihan-ipl-apartemen", label: "Aplikasi tagihan IPL apartemen" },
+    ],
+    sections: [
+      {
+        heading: "1. Rapikan master data unit dan penanggung jawab tagihan",
+        paragraphs: [
+          "Kesalahan tagihan IPL hampir selalu berawal dari data unit yang tidak sinkron: luas unit keliru, perubahan pemilik belum diperbarui, atau pemisahan tagihan antara pemilik dan penyewa tidak jelas. Pastikan setiap unit memiliki identitas tarif, luas m2, status huni, serta kontak penagihan yang diverifikasi sebelum siklus billing dibuka.",
+        ],
+      },
+      {
+        heading: "2. Standarisasi pencatatan dan validasi meter utilitas",
+        paragraphs: [
+          "Untuk apartemen yang menggabungkan IPL dengan pemakaian air dan listrik, jadwalkan tanggal potong (cut-off) pencatatan meter secara konsisten setiap bulan. Lakukan pemeriksaan anomali—misalnya lonjakan atau angka nol mendadak—sebelum angka meter dikunci menjadi komponen invoice.",
+        ],
+        bullets: [
+          "Catat angka awal, angka akhir, tanggal baca, dan petugas lapangan.",
+          "Lampirkan foto angka meter bila terjadi selisih signifikan.",
+          "Tetapkan alur persetujuan supervisor sebelum invoice diterbitkan.",
+        ],
+      },
+      {
+        heading: "3. Sediakan rincian invoice yang transparan di portal penghuni",
+        paragraphs: [
+          "Banyak keterlambatan bayar terjadi bukan karena penghuni menolak membayar, melainkan karena mereka tidak memahami rincian tagihan atau tidak menerima file tagihan tepat waktu. Dengan sistem billing apartemen yang terhubung ke portal tenant, penghuni dapat melihat rincian IPL, sinking fund, air, dan listrik langsung dari ponsel.",
+        ],
+      },
+      {
+        heading: "4. Otomatiskan rekonsiliasi pembayaran dan pantau aging piutang",
+        paragraphs: [
+          "Jika penghuni membayar lewat Virtual Account, QRIS, atau transfer teridentifikasi, status invoice semestinya langsung terbarui tanpa pencocokan mutasi bank manual satu per satu. Tim finance kemudian cukup meninjau laporan aging piutang untuk menindaklanjuti unit menunggak sesuai kebijakan P3SRS dan pengelola.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cara-mengelola-maintenance-gedung",
+    imageSlug: "checklist-preventive-maintenance",
+    category: "ENGINEERING & TEKNISI",
+    title: "Cara mengelola maintenance gedung: preventive, corrective, dan work order",
+    summary: "Panduan menyusun tata kelola pemeliharaan gedung agar gangguan fasilitas berkurang dan kinerja tim engineering mudah dipantau.",
+    readTime: "6 menit",
+    keywords: [
+      "cara mengelola maintenance gedung",
+      "aplikasi maintenance gedung",
+      "preventive maintenance gedung",
+      "work order engineering gedung",
+    ],
+    relatedSolutions: [
+      { href: "/aplikasi-maintenance-gedung", label: "Aplikasi maintenance gedung" },
+      { href: "/fitur/keluhan-penghuni-apartemen", label: "Sistem keluhan penghuni" },
+    ],
+    sections: [
+      {
+        heading: "Pisahkan alur preventive dan corrective maintenance",
+        paragraphs: [
+          "Pengelola gedung yang masih reaktif biasanya hanya bergerak saat ada komplain atau peralatan rusak. Padahal biaya perbaikan darurat jauh lebih mahal daripada pemeriksaan berkala. Karena itu, pekerjaan tim engineering harus dibagi jelas antara preventive maintenance (jadwal rutin terencana) dan corrective maintenance (penanganan kerusakan atau keluhan tenant).",
+        ],
+      },
+      {
+        heading: "Bangun jadwal inspeksi berdasarkan aset kritis gedung",
+        paragraphs: [
+          "Prioritaskan sistem utama yang berdampak langsung ke seluruh gedung seperti chiller/HVAC, lift, genset, panel distribusi listrik, pompa air bersih, serta sistem proteksi kebakaran (hydrant dan alarm). Setiap aset membutuhkan interval inspeksi dan daftar periksa yang sesuai panduan pabrikan.",
+        ],
+        bullets: [
+          "Harian: pembacaan suhu, tekanan pompa, kondisi panel utama, dan ruang mesin.",
+          "Mingguan: uji pemanasan genset dan pemeriksaan kebocoran pipa area servis.",
+          "Bulanan/Kuartalan: pembersihan filter, kalibrasi sensor, serta audit vendor eksternal.",
+        ],
+      },
+      {
+        heading: "Gunakan work order terstandar dari laporan hingga penutupan",
+        paragraphs: [
+          "Setiap pekerjaan harus memiliki nomor work order, kategori, tingkat prioritas, teknisi penanggung jawab, waktu mulai, catatan temuan, suku cadang yang dipakai, dan bukti foto selesai. Dengan aplikasi lapangan seperti BMS Support, teknisi tidak perlu bolak-balik ke ruang admin hanya untuk mengambil atau melaporkan formulir kertas.",
+        ],
+      },
+      {
+        heading: "Evaluasi riwayat gangguan untuk perbaikan berkelanjutan",
+        paragraphs: [
+          "Ketika seluruh work order tercatat digital, chief engineer dan building manager dapat melihat pola kerusakan berulang pada lantai atau unit peralatan tertentu. Data ini sangat membantu saat menyusun anggaran perawatan tahunan maupun laporan pertanggungjawaban kepada manajemen.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "sistem-pengelolaan-aset-gedung",
+    imageSlug: "facility-management-aset-dan-teknisi",
+    category: "MANAJEMEN ASET",
+    title: "Sistem pengelolaan aset gedung: inventarisasi, kode aset, dan riwayat servis",
+    summary: "Cara membangun basis data aset MEP dan fasilitas gedung agar inspeksi, pemeliharaan, dan serah terima tim berjalan akurat.",
+    readTime: "6 menit",
+    keywords: [
+      "sistem pengelolaan aset gedung",
+      "manajemen aset gedung",
+      "aplikasi aset dan maintenance gedung",
+      "inventarisasi aset MEP gedung",
+    ],
+    relatedSolutions: [
+      { href: "/aplikasi-maintenance-gedung", label: "Aplikasi maintenance & aset gedung" },
+      { href: "/aplikasi-manajemen-gedung", label: "Aplikasi manajemen gedung" },
+    ],
+    sections: [
+      {
+        heading: "Mengapa daftar aset di Excel sering tidak terpakai di lapangan?",
+        paragraphs: [
+          "Banyak gedung sebenarnya memiliki file Excel daftar aset, namun file tersebut jarang diperbarui setelah serah terima awal. Akibatnya, ketika terjadi pergantian teknisi atau vendor perawatan, tim baru kesulitan melacak lokasi unit peralatan, kapasitas teknis, maupun riwayat penggantian komponennya.",
+        ],
+      },
+      {
+        heading: "Langkah menyusun kode dan struktur master aset gedung",
+        paragraphs: [
+          "Sistem pengelolaan aset gedung yang rapi dimulai dari penamaan dan pengkodean yang konsisten menurut lokasi serta kategori sistemnya.",
+        ],
+        bullets: [
+          "Klasifikasikan berdasarkan sistem: Elektrikal, Mekanikal/HVAC, Plumbing, Transportasi Vertikal, Proteksi Kebakaran, dan Sipil.",
+          "Sertakan lokasi spesifik: gedung/tower, lantai, ruang mesin atau zona.",
+          "Lengkapi atribut penting: merek, tipe, nomor seri, tahun pasang, vendor, dan masa garansi.",
+        ],
+      },
+      {
+        heading: "Hubungkan setiap kartu aset dengan work order dan vendor",
+        paragraphs: [
+          "Setiap inspeksi preventive maintenance maupun perbaikan darurat harus ditautkan langsung ke kode aset terkait. Dengan begitu, pengelola bisa melihat total frekuensi perbaikan suatu unit mesin, konsumsi suku cadang dari inventori, serta performa vendor servis yang menangani aset tersebut.",
+        ],
+      },
+      {
+        heading: "Menjaga akurasi data aset untuk audit dan perencanaan biaya",
+        paragraphs: [
+          "Tetapkan aturan pembaruan data setiap kali ada pengadaan unit baru, penggantian komponen mayor, atau penghapusan aset. Basis data yang terjaga membuat proses audit internal dan penyusunan anggaran peremajaan aset gedung menjadi jauh lebih objektif.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "manfaat-aplikasi-tenant-portal",
+    imageSlug: "keluhan-tenant-dan-work-order",
+    category: "LAYANAN PENGHUNI",
+    title: "Manfaat aplikasi tenant portal bagi pengelola apartemen dan gedung perkantoran",
+    summary: "Bagaimana portal mandiri penghuni mengurangi beban chat admin, mempercepat penyelesaian keluhan, dan meningkatkan transparansi tagihan.",
+    readTime: "5 menit",
+    keywords: [
+      "manfaat aplikasi tenant portal",
+      "aplikasi portal tenant",
+      "portal penghuni apartemen",
+      "aplikasi komunikasi penghuni gedung",
+    ],
+    relatedSolutions: [
+      { href: "/aplikasi-portal-tenant", label: "Aplikasi portal tenant" },
+      { href: "/fitur/keluhan-penghuni-apartemen", label: "Sistem keluhan penghuni" },
+    ],
+    sections: [
+      {
+        heading: "Mengatasi banjir pertanyaan berulang di WhatsApp admin",
+        paragraphs: [
+          "Salah satu tantangan terbesar tim tenant relations di apartemen maupun gedung kantor adalah tingginya volume pesan berulang: menanyakan total tagihan IPL bulan ini, meminta ulang bukti bayar, atau menanyakan apakah teknisi sudah menuju unit.",
+          "Aplikasi tenant portal memindahkan pertanyaan rutin tersebut ke ruang mandiri yang dapat diakses penghuni kapan saja tanpa menunggu jam balas admin.",
+        ],
+      },
+      {
+        heading: "Transparansi status keluhan dari laporan hingga selesai",
+        paragraphs: [
+          "Ketika penghuni mengirim laporan melalui portal tenant, laporan langsung tercatat dengan nomor tiket, kategori, dan foto kondisi awal. Penghuni dapat melihat perubahan status secara bertahap—diterima, dijadwalkan ke engineering, sedang ditangani, hingga selesai—sehingga kepercayaan terhadap kinerja pengelola meningkat.",
+        ],
+      },
+      {
+        heading: "Penyebaran informasi gedung yang resmi dan terdokumentasi",
+        paragraphs: [
+          "Pengumuman pemadaman listrik terjadwal, pembersihan toren air, jadwal fogging, atau edaran tata tertib sering tenggelam bila hanya dikirim di grup chat. Portal tenant menyediakan kanal berita gedung yang terarsip rapi dan mudah dibaca ulang oleh seluruh penghuni.",
+        ],
+        bullets: [
+          "Akses tagihan IPL, air, listrik, dan riwayat pembayaran unit.",
+          "Pengajuan keluhan serta layanan penghuni secara terstruktur.",
+          "Mendukung identitas white-label sesuai nama apartemen atau perusahaan pengelola.",
+        ],
+      },
+      {
+        heading: "Tips mendorong adopsi portal tenant di kalangan penghuni",
+        paragraphs: [
+          "Mulailah dengan mengintegrasikan informasi paling sering dicari penghuni—yaitu rincian tagihan bulanan dan pengajuan keluhan—lalu sertakan panduan singkat pada saat onboarding atau serah terima unit. Dengan antarmuka yang sederhana seperti BMS Tenant, penghuni lebih cepat terbiasa menggunakan portal resmi gedung.",
         ],
       },
     ],

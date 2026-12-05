@@ -12,6 +12,7 @@ export function AppShowcase() {
               alt={app.alt}
               width={1600}
               height={893}
+              loading="eager"
               sizes="(max-width: 760px) 100vw, (max-width: 980px) 50vw, 33vw"
             />
           </div>

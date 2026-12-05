@@ -7,12 +7,12 @@ import { Eyebrow } from "@/components/eyebrow";
 import berita from "@/content/berita.json";
 import { bundlePlans } from "@/content/pricing";
 import { beritaImage, appImages } from "@/lib/media";
-import { demoAppUrl, faqJsonLd, serializeJsonLd, siteDescription, siteName, siteTitle, webPageJsonLd } from "@/lib/site";
+import { demoAppUrl, faqJsonLd, serializeJsonLd, siteDescription, siteName, siteOrigin, siteTitle, webPageJsonLd } from "@/lib/site";
 
-const heroImageAlt = "Tampilan BMS Web Portal dengan modul tenancy, engineering, billing, akuntansi, operation, security, dan housekeeping";
+const heroImageAlt = "BMS Tenant — Solusi Manajemen Hunian dan Apartemen Modern SistemGedung untuk tagihan IPL, pembayaran, deposit, dan layanan penghuni";
 
 export const metadata: Metadata = {
-  title: "Aplikasi Building Management Indonesia",
+  title: { absolute: siteTitle },
   description: siteDescription,
   alternates: { canonical: "/" },
   openGraph: {
@@ -22,94 +22,205 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: "/",
-    images: [{ url: appImages.webPortal, width: 1600, height: 893, alt: heroImageAlt }],
+    images: [{ url: appImages.tenant, width: 1600, height: 893, alt: heroImageAlt }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: [{ url: appImages.webPortal, alt: heroImageAlt }],
+    images: [{ url: appImages.tenant, alt: heroImageAlt }],
+  },
+  other: {
+    thumbnail: `${siteOrigin}${appImages.tenant}`,
   },
 };
 
 const capabilities = [
-  { n: "01", title: "Keluhan & work order", text: "Catat kebutuhan, tentukan prioritas, lalu ikuti progres penanganannya." },
-  { n: "02", title: "Aset & pemeliharaan", text: "Susun informasi aset dan jadwal preventive maintenance dalam satu alur." },
-  { n: "03", title: "Komunikasi penghuni", text: "Sampaikan pengumuman dan permintaan layanan dengan konteks yang jelas." },
+  { n: "01", title: "Keluhan & work order", text: "Catat keluhan tenant, tentukan prioritas, tugaskan teknisi, dan pantau progres hingga selesai.", href: "/fitur/keluhan-penghuni-apartemen" },
+  { n: "02", title: "Aset & maintenance gedung", text: "Susun inventaris aset MEP, jadwal preventive maintenance, dan riwayat servis dalam satu alur.", href: "/aplikasi-maintenance-gedung" },
+  { n: "03", title: "Billing IPL & portal tenant", text: "Hubungkan data unit, meter air/listrik, tagihan IPL, dan portal penghuni secara transparan.", href: "/sistem-billing-apartemen" },
 ];
 
 const proofStats = [
-  { value: "Live", label: "Aplikasi siap dicoba", detail: "Demo building management dapat dibuka sekarang." },
-  { value: "20x", label: "Kunjungan teknisi/bulan", detail: "Paket support tertinggi untuk kebutuhan onsite." },
-  { value: "4 jam", label: "Durasi tiap kunjungan", detail: "Instalasi, training, dan troubleshooting." },
-  { value: "100%", label: "White-label", detail: "Logo, warna, nama, dan domain sendiri." },
+  { value: "3 App", label: "Web, Support & Tenant", detail: "Ekosistem live untuk pengelola, tim lapangan, dan penghuni." },
+  { value: "12+", label: "Modul operasional inti", detail: "Tenancy, billing, akuntansi, engineering, aset, security, HRIS." },
+  { value: "Multi-Site", label: "Isolasi data per gedung", detail: "Satu sistem untuk apartemen, perkantoran, dan konsultan properti." },
+  { value: "100%", label: "White-label & custom", detail: "Logo, warna, nama, domain sendiri, plus pengembangan modul khusus." },
+];
+
+const connectedFlow = [
+  {
+    step: "01",
+    title: "Unit & Tenancy",
+    desc: "Data tower, lantai, unit, pemilik, penyewa, masa kontrak, dan deposit tersimpan rapi sebagai sumber utama operasional.",
+    href: "/aplikasi-pengelolaan-apartemen",
+    linkLabel: "Pengelolaan apartemen",
+  },
+  {
+    step: "02",
+    title: "Meter & Billing IPL",
+    desc: "Angka meter air dan listrik terhubung ke siklus penagihan IPL otomatis, lengkap dengan komponen iuran dan jatuh tempo.",
+    href: "/sistem-billing-apartemen",
+    linkLabel: "Sistem billing apartemen",
+  },
+  {
+    step: "03",
+    title: "Pembayaran & Akuntansi",
+    desc: "Pembayaran melalui QRIS, Virtual Account, atau transfer tercatat ke invoice, piutang unit, jurnal akuntansi, dan pajak.",
+    href: "/fitur/tagihan-ipl-apartemen",
+    linkLabel: "Alur tagihan IPL",
+  },
+  {
+    step: "04",
+    title: "Portal Tenant & Keluhan",
+    desc: "Penghuni cek tagihan, baca pengumuman, ajukan izin, dan kirim keluhan dengan foto langsung dari aplikasi portal tenant.",
+    href: "/aplikasi-portal-tenant",
+    linkLabel: "Aplikasi portal tenant",
+  },
+  {
+    step: "05",
+    title: "Work Order & Maintenance",
+    desc: "Keluhan atau jadwal preventive maintenance diteruskan menjadi work order ke tim engineering di aplikasi BMS Support.",
+    href: "/aplikasi-maintenance-gedung",
+    linkLabel: "Aplikasi maintenance gedung",
+  },
 ];
 
 const featuredServices = [
   {
     icon: "↗",
-    title: "Aplikasi Building Management",
-    text: "Kelola tenant, unit, tagihan IPL, keluhan, aset, dan work order dalam satu dashboard operasional.",
-    points: ["Data penghuni & unit", "Tagihan IPL otomatis", "Work order & laporan"],
-    href: "/layanan/software",
-    cta: "Pelajari layanan",
+    title: "Software Manajemen Gedung Terintegrasi",
+    text: "Kelola tenant, unit, tagihan IPL, keluhan, aset, dan work order dalam satu dashboard operasional yang saling terhubung.",
+    points: ["Data penghuni & unit multi-site", "Billing IPL & utilitas otomatis", "Work order & laporan operasional"],
+    href: "/aplikasi-building-management",
+    cta: "Pelajari aplikasi BMS",
   },
   {
     icon: "◎",
-    title: "Portal Tenant Penghuni",
-    text: "Beri penghuni ruang mandiri untuk mengirim keluhan, memantau status, dan melihat informasi gedung.",
-    points: ["Permintaan layanan", "Riwayat penanganan", "Pengumuman gedung"],
-    href: "/portal/tenant",
+    title: "Digitalisasi Pengelolaan Tenant & Portal",
+    text: "Beri penghuni apartemen dan penyewa kantor ruang mandiri untuk tagihan, keluhan, status tiket, dan pengumuman gedung.",
+    points: ["Cek & bayar tagihan IPL", "Tiket keluhan & riwayat status", "Pengumuman & layanan gedung"],
+    href: "/aplikasi-portal-tenant",
     cta: "Lihat portal tenant",
   },
   {
     icon: "⌘",
-    title: "Portal Admin & Engineering",
-    text: "Satu ruang kerja untuk admin dan teknisi meninjau tiket, aset, jadwal, dan pekerjaan lapangan.",
-    points: ["Tiket & prioritas", "Jadwal pemeliharaan", "Catatan pekerjaan"],
-    href: "/portal/admin",
-    cta: "Lihat portal admin",
+    title: "Aplikasi Engineering & Facility Management",
+    text: "Satu ruang kerja untuk admin dan teknisi memantau tiket, checklist preventive maintenance, aset MEP, dan pekerjaan lapangan.",
+    points: ["Tiket & prioritas SLA", "Jadwal preventive maintenance", "Kartu riwayat aset & vendor"],
+    href: "/aplikasi-maintenance-gedung",
+    cta: "Lihat aplikasi maintenance",
   },
   {
     icon: "◇",
-    title: "Pengembangan Modul Custom",
-    text: "Butuh alur di luar standar? Bangun modul POS, inventory, ERP, absensi, atau integrasi khusus.",
-    points: ["Modul sesuai proses", "Integrasi API", "Pengembangan bertahap"],
-    href: "/demo?paket=custom",
-    cta: "Diskusikan kebutuhan",
+    title: "Jasa Pembuatan Aplikasi Gedung Custom",
+    text: "Butuh alur khusus di luar standar? Kembangkan modul POS, inventory, ERP bridge, gate pass, atau integrasi API sesuai proses Anda.",
+    points: ["Mulai dari sistem yang live", "Integrasi WhatsApp, QRIS & API", "Pengembangan bertahap & terukur"],
+    href: "/jasa-pembuatan-aplikasi-gedung",
+    cta: "Lihat layanan custom",
   },
   {
     icon: "✳",
-    title: "White-Label & Rebrand",
-    text: "Tampilkan aplikasi dengan logo, warna, nama, dan domain perusahaan Anda sendiri.",
-    points: ["Identitas brand sendiri", "Domain perusahaan", "Pengalaman milik Anda"],
-    href: "/demo?paket=custom",
-    cta: "Diskusikan white-label",
+    title: "White-Label & Rebrand Perusahaan",
+    text: "Hadirkan aplikasi building management dengan logo, warna, nama brand, domain web, dan identitas perusahaan Anda sendiri.",
+    points: ["Identitas brand & domain sendiri", "Multi-gedung untuk konsultan", "Siap tayang dalam hitungan hari"],
+    href: "/software-building-management",
+    cta: "Pelajari arsitektur & white-label",
   },
   {
     icon: "＋",
-    title: "Support & Kunjungan Teknisi",
-    text: "Bantuan remote harian serta kunjungan onsite untuk instalasi, training, dan troubleshooting.",
-    points: ["Kunjungan 4 jam", "Paket s/d 20x/bulan", "Bantuan remote harian"],
+    title: "Support & Kunjungan Teknisi Onsite",
+    text: "Bantuan remote harian serta kunjungan onsite untuk migrasi data, instalasi, training pengguna, dan troubleshooting.",
+    points: ["Kunjungan 4 jam per sesi", "Paket fleksibel s/d 20x/bulan", "Bantuan migrasi Excel & sistem lama"],
     href: "/harga#support",
     cta: "Lihat paket support",
   },
 ];
 
+const positioningComparison = [
+  {
+    aspect: "Waktu Mulai Operasional",
+    manual: "Spreadsheet & grup chat cepat berantakan saat unit bertambah.",
+    saas: "Terikat fitur bawaan vendor; sulit menyesuaikan SOP unik gedung.",
+    sistemgedung: "Sudah live & siap demo hari ini; go-live dalam hitungan hari.",
+  },
+  {
+    aspect: "Identitas Brand & Domain",
+    manual: "Tidak ada portal resmi untuk penghuni maupun tenant korporat.",
+    saas: "Memakai nama & domain vendor SaaS; minim opsi rebranding.",
+    sistemgedung: "100% white-label dengan logo, warna, nama aplikasi & domain sendiri.",
+  },
+  {
+    aspect: "Fleksibilitas Modul & Integrasi",
+    manual: "Input ulang manual antar tagihan, meter air/listrik, dan teknisi.",
+    saas: "Permintaan custom modul atau integrasi ERP sering ditolak atau mahal.",
+    sistemgedung: "Bisa custom modul (POS, inventory, ERP, absensi) & integrasi API.",
+  },
+  {
+    aspect: "Pendampingan & Migrasi Data",
+    manual: "Semua dikerjakan manual tanpa panduan terstruktur.",
+    saas: "Umumnya self-service atau onboarding daring terbatas.",
+    sistemgedung: "Migrasi Excel/CSV dibantu, training tim & teknisi bisa onsite.",
+  },
+];
+
+const reportSamples = [
+  {
+    tag: "BILLING & FINANCE",
+    title: "Rekap Tagihan IPL & Aging Piutang",
+    summary: "Memantau total tagihan terbit, status lunas QRIS/VA, serta daftar unit menunggak per tower atau periode.",
+    columns: ["Periode", "Unit Terbit", "Terbayar", "Outstanding"],
+    rows: [
+      ["IPL & Air Nov", "420 unit", "386 unit (91,9%)", "34 unit"],
+      ["Listrik & Sinking", "420 unit", "398 unit (94,8%)", "22 unit"],
+    ],
+  },
+  {
+    tag: "ENGINEERING & ASSET",
+    title: "Kepatuhan Preventive Maintenance & WO",
+    summary: "Mengukur work order selesai, aset yang sudah diinspeksi sesuai jadwal, dan temuan lapangan teknisi.",
+    columns: ["Kategori", "Jadwal / Masuk", "Selesai", "Status"],
+    rows: [
+      ["PM Chiller, Lift & Genset", "48 item", "46 item", "95,8% on-time"],
+      ["Work Order Komplain Unit", "64 tiket", "59 tiket", "5 proses"],
+    ],
+  },
+];
+
+const solutionDirectory = [
+  { title: "Aplikasi Building Management", desc: "Ikhtisar ekosistem BMS Web, Support & Tenant.", href: "/aplikasi-building-management" },
+  { title: "Aplikasi Manajemen Gedung", desc: "Koordinasi admin, engineering, housekeeping & security.", href: "/aplikasi-manajemen-gedung" },
+  { title: "Software Building Management", desc: "Arsitektur Next.js, PostgreSQL/MySQL, API & white-label.", href: "/software-building-management" },
+  { title: "Aplikasi Pengelolaan Apartemen", desc: "Operasional unit, penghuni, P3SRS & layanan apartemen.", href: "/aplikasi-pengelolaan-apartemen" },
+  { title: "Aplikasi Maintenance Gedung", desc: "Work order teknisi, aset MEP & preventive maintenance.", href: "/aplikasi-maintenance-gedung" },
+  { title: "Sistem Billing Apartemen", desc: "IPL, pencatatan meter, VA/QRIS & akuntansi properti.", href: "/sistem-billing-apartemen" },
+  { title: "Aplikasi Portal Tenant", desc: "Portal mandiri penghuni untuk tagihan, keluhan & info.", href: "/aplikasi-portal-tenant" },
+  { title: "Jasa Pembuatan Aplikasi Gedung", desc: "Pengembangan modul custom & rebranding white-label.", href: "/jasa-pembuatan-aplikasi-gedung" },
+];
+
+const pillarGuides = [
+  { title: "Apa itu Building Management System?", desc: "Pengertian, modul inti, dan cara kerja BMS modern.", href: "/artikel/apa-itu-building-management-system" },
+  { title: "Perbedaan BMS dan Property Management System", desc: "Kapan gedung butuh BMS, PMS, atau keduanya terintegrasi.", href: "/artikel/perbedaan-bms-dan-property-management-system" },
+  { title: "Cara Mengelola Tagihan IPL Apartemen", desc: "Langkah dari data unit dan meter hingga rekonsiliasi.", href: "/artikel/cara-mengelola-tagihan-ipl-apartemen" },
+  { title: "Cara Mengelola Maintenance Gedung", desc: "Menyusun preventive maintenance, aset, dan work order.", href: "/artikel/cara-mengelola-maintenance-gedung" },
+  { title: "Sistem Pengelolaan Aset Gedung", desc: "Inventarisasi aset MEP, kode aset, dan riwayat servis.", href: "/artikel/sistem-pengelolaan-aset-gedung" },
+  { title: "Manfaat Aplikasi Tenant Portal", desc: "Mengurangi beban chat admin dan meningkatkan transparansi.", href: "/artikel/manfaat-aplikasi-tenant-portal" },
+];
+
 const goLiveSteps = [
-  { n: "01", title: "Demo & Survei Gratis", text: "Coba 3 aplikasi live + kami petakan kebutuhan: jumlah user, cabang, dan alur kerja Anda." },
-  { n: "02", title: "Setup & White-Label", text: "Aplikasi disiapkan + dipasang brand Anda: logo, warna, nama, dan domain sendiri bila perlu." },
-  { n: "03", title: "Migrasi Data Operasional", text: "Data lama (Excel / sistem lama) kami pindahkan: pelanggan, unit, tarif, dan histori transaksi." },
-  { n: "04", title: "Training Pengguna Aplikasi", text: "Admin, kasir, kurir, dan pengelola dilatih sampai bisa — onsite maupun daring." },
-  { n: "05", title: "Go-Live Didampingi", text: "Peluncuran didampingi teknisi sampai operasional hari pertama berjalan mulus." },
-  { n: "06", title: "Support & Kunjungan", text: "Bantuan remote tiap hari + kunjungan teknisi terjadwal: lepas Rp500.000 atau paket s/d 20x/bulan." },
+  { n: "01", title: "Demo & Survei Gratis", text: "Coba 3 aplikasi live + kami petakan kebutuhan: jumlah unit, gedung, peran user, dan alur kerja Anda." },
+  { n: "02", title: "Setup & White-Label", text: "Aplikasi disiapkan + dipasang identitas brand Anda: logo, warna, nama aplikasi, dan domain sendiri." },
+  { n: "03", title: "Migrasi Data Operasional", text: "Data lama (Excel / CSV / sistem lama) kami pindahkan: penghuni, unit, tarif IPL, dan histori transaksi." },
+  { n: "04", title: "Training Pengguna Aplikasi", text: "Admin, finance, engineering, security, dan pengelola dilatih sampai siap pakai — onsite maupun daring." },
+  { n: "05", title: "Go-Live Didampingi", text: "Peluncuran didampingi tim teknis agar operasional hari pertama berjalan tertib dan terukur." },
+  { n: "06", title: "Support & Pengembangan", text: "Bantuan remote harian + kunjungan teknisi terjadwal hingga 20x/bulan, serta opsi custom modul lanjutan." },
 ];
 
 const techGroups = [
   { title: "Aplikasi Web", items: ["Next.js & React", "TypeScript", "Responsif & PWA-ready", "Multi-role UI"] },
-  { title: "Backend & Data", items: ["REST API & webhook", "PostgreSQL / MySQL", "Backup & monitoring", "Kontrol akses berbasis peran"] },
-  { title: "Integrasi", items: ["WhatsApp gateway", "QRIS & transfer bank", "Payment & maps API", "Notifikasi realtime"] },
-  { title: "Infrastruktur", items: ["Cloud hosting / VPS", "SSL & domain", "Deploy terkelola", "Update berkala"] },
+  { title: "Backend & Data", items: ["REST API & webhook", "PostgreSQL / MySQL", "Backup & monitoring", "Kontrol akses per site & peran"] },
+  { title: "Integrasi", items: ["WhatsApp gateway", "QRIS & Virtual Account", "Payment & maps API", "Notifikasi realtime"] },
+  { title: "Infrastruktur", items: ["Cloud hosting / VPS", "SSL & domain sendiri", "Deploy terkelola", "Update & pemeliharaan berkala"] },
 ];
 
 const bundleHighlights = [
@@ -117,13 +228,13 @@ const bundleHighlights = [
     title: "Aplikasi Mobile & Pembayaran",
     items: [
       "Mobile engineering untuk work order dan pemeliharaan",
-      "Mobile tenant untuk keluhan dan tagihan",
+      "Mobile tenant untuk keluhan, meter, dan tagihan",
       "Payment gateway terintegrasi (QRIS, VA, transfer bank)",
     ],
   },
   {
     title: "Modul Inti",
-    items: ["Tenancy", "Engineering", "Billing", "Akuntansi", "HRIS", "Security"],
+    items: ["Tenancy", "Engineering", "Billing", "Akuntansi & Pajak", "HRIS", "Security"],
   },
   {
     title: "Modul Operasional",
@@ -150,47 +261,65 @@ const liveDemos = [
   { tag: "LIVE DEMO", title: "Building Management", text: "Kelola tenant, tagihan IPL, keluhan, aset, dan work order.", href: demoAppUrl, action: "Buka demo live", external: true },
   { tag: "DEMO PORTAL", title: "Demo Portal Tenant", text: "Lihat pengalaman penghuni mengirim keluhan dan memantau status.", href: "/portal/tenant", action: "Buka portal tenant" },
   { tag: "DEMO PORTAL", title: "Portal Admin", text: "Tinjau tiket, tenant, aset, vendor, dan ringkasan operasional.", href: "/portal/admin", action: "Buka portal admin" },
-  { tag: "CUSTOM", title: "Demo Solusi Custom", text: "POS, inventory, ERP, absensi, dan integrasi sesuai alur kerja.", href: "/demo?paket=custom", action: "Diskusikan kebutuhan" },
-  { tag: "WHITE-LABEL", title: "Rebrand Jadi Milik Anda", text: "Logo, warna, nama aplikasi, dan domain perusahaan sendiri.", href: "/demo?paket=custom", action: "Diskusikan white-label" },
+  { tag: "DEMO PORTAL", title: "Portal Engineering", text: "Coba alur work order teknisi, checklist inspeksi, dan aset.", href: "/portal/teknisi", action: "Buka portal teknisi" },
+  { tag: "CUSTOM & WHITE-LABEL", title: "Rebrand & Modul Khusus", text: "Logo, warna, nama aplikasi, domain sendiri, serta modul custom.", href: "/jasa-pembuatan-aplikasi-gedung", action: "Pelajari layanan custom" },
   { tag: "SUPPORT", title: "Teknisi Onsite", text: "Instalasi, training, dan troubleshooting hingga 20x per bulan.", href: "/harga#support", action: "Lihat paket support" },
 ];
 
 const supportTypes = [
-  { n: "01", title: "Migrasi Data", text: "Pindahkan data dari sistem lama, Excel, CSV, atau Google Sheets tanpa input ulang.", points: ["Pemetaan & pembersihan data", "Verifikasi setelah migrasi", "Pendampingan awal"] },
-  { n: "02", title: "Pelatihan Tim & Onboarding", text: "Latih admin, pengelola, dan tim operasional sampai paham alur aplikasi.", points: ["Sesi online atau onsite", "Panduan penggunaan", "Rekaman sesi bila diperlukan"] },
-  { n: "03", title: "Custom Module", text: "Tambahkan modul yang belum tersedia agar aplikasi mengikuti proses bisnis Anda.", points: ["Modul baru terintegrasi", "Estimasi & jadwal jelas", "Pengembangan bertahap"] },
+  { n: "01", title: "Migrasi Data", text: "Pindahkan data unit, penghuni, tarif, dan histori dari sistem lama, Excel, CSV, atau Google Sheets tanpa input ulang.", points: ["Pemetaan & pembersihan data", "Verifikasi setelah migrasi", "Pendampingan awal"] },
+  { n: "02", title: "Pelatihan Tim & Onboarding", text: "Latih admin, finance, engineering, dan pengelola sampai menguasai alur aplikasi di lapangan.", points: ["Sesi online atau onsite", "Panduan penggunaan per peran", "Pendampingan hari pertama go-live"] },
+  { n: "03", title: "Custom Module & Integrasi", text: "Tambahkan modul atau integrasi khusus agar aplikasi mengikuti SOP bisnis dan pelaporan perusahaan Anda.", points: ["Modul baru terintegrasi", "Estimasi & ruang lingkup jelas", "Pengembangan bertahap"] },
 ];
 
-const testimonials = [
-  { quote: "Keluhan dan work order jadi lebih mudah dilacak, sehingga tindak lanjut tidak bergantung pada pesan chat yang tercecer.", role: "Pengelola apartemen", note: "Ilustrasi skenario" },
-  { quote: "Penghuni bisa melihat status permintaan sendiri, jadi tim layanan tidak perlu menjawab pertanyaan yang sama berulang kali.", role: "Tim layanan tenant", note: "Ilustrasi skenario" },
-  { quote: "Jadwal pemeliharaan dan data aset lebih rapi untuk pemeriksaan internal maupun serah terima pekerjaan.", role: "Tim engineering", note: "Ilustrasi skenario" },
+const scenarios = [
+  {
+    segment: "Pengelola Apartemen & P3SRS",
+    before: "Data unit, meter air/listrik, dan tagihan IPL tersebar di beberapa file Excel; keluhan penghuni menumpuk di WhatsApp tanpa status yang jelas.",
+    after: "Unit, meter, billing IPL, QRIS/VA, serta tiket keluhan terhubung dalam satu sistem sehingga admin, teknisi, dan penghuni melihat status yang sama.",
+    href: "/aplikasi-pengelolaan-apartemen",
+    cta: "Solusi apartemen",
+  },
+  {
+    segment: "Gedung Perkantoran & Komersial",
+    before: "Koordinasi work order antar shift engineering, housekeeping, dan vendor perawatan MEP sulit diaudit saat pemeriksaan manajemen.",
+    after: "Setiap aset memiliki kode, jadwal preventive maintenance, checklist inspeksi, dan riwayat work order terdokumentasi rapi.",
+    href: "/solusi/perkantoran",
+    cta: "Solusi perkantoran",
+  },
+  {
+    segment: "Konsultan Properti Multi-Site",
+    before: "Mengelola banyak gedung dengan sistem berbeda membuat konsolidasi laporan sulit dan identitas brand perusahaan konsultan tidak menonjol.",
+    after: "Satu platform multi-site dengan isolasi data per gedung, kontrol akses per peran, dan aplikasi white-label berbrand perusahaan sendiri.",
+    href: "/software-building-management",
+    cta: "Arsitektur multi-site",
+  },
 ];
 
 const faqs = [
   {
     question: "Apa itu aplikasi building management?",
-    answer: "Aplikasi building management membantu pengelola gedung dan apartemen menangani data tenant, unit, tagihan IPL, keluhan, aset, jadwal pemeliharaan, dan work order dalam satu sistem yang terhubung.",
+    answer: "Aplikasi building management membantu pengelola apartemen dan gedung perkantoran menangani data tenant, unit, tagihan IPL, pencatatan meter, keluhan penghuni, aset, jadwal preventive maintenance, dan work order dalam satu sistem informasi manajemen gedung yang terhubung.",
+  },
+  {
+    question: "Apa keunggulan SistemGedung dibanding software properti yang kaku?",
+    answer: "SistemGedung menggabungkan aplikasi building management yang sudah live dan siap dicoba, opsi white-label dengan logo dan domain perusahaan Anda sendiri, serta kemampuan custom module dan integrasi sesuai SOP properti maupun konsultan multi-site.",
   },
   {
     question: "Apakah aplikasinya sudah live dan bisa dicoba?",
-    answer: "Ya. Demo building management dapat dibuka melalui tautan demo aplikasi. Anda juga dapat mencoba tampilan portal tenant dan admin untuk melihat alur kerja sebelum membahas kebutuhan lebih lanjut.",
+    answer: "Ya. Demo BMS Web Portal dapat dibuka langsung melalui tautan demo aplikasi. Anda juga dapat mencoba simulasi portal tenant, admin, dan teknisi serta mendaftarkan email uji coba untuk aplikasi Android BMS Support dan BMS Tenant.",
   },
   {
     question: "Berapa biaya sewa dan apa saja yang termasuk?",
-    answer: "Sewa aplikasi building management mulai dari Rp2.000.000 per bulan untuk satu gedung, dengan masa berlangganan minimum 12 bulan. VPS, domain, dan support teknisi dapat ditambahkan sesuai kebutuhan. Rincian paket tersedia di halaman harga.",
+    answer: "Sewa aplikasi building management mulai dari Rp2.000.000 per bulan untuk satu gedung (atau Rp1.700.000/bulan total hingga 5 gedung dan Rp1.500.000/bulan total hingga 10 gedung), dengan masa berlangganan minimum 12 bulan. VPS, domain, dan support teknisi dapat ditambahkan sesuai kebutuhan di halaman harga.",
   },
   {
-    question: "Apakah bisa white-label dengan brand perusahaan sendiri?",
-    answer: "Bisa. Identitas aplikasi dapat disesuaikan dengan logo, warna, nama aplikasi, dan domain perusahaan Anda. Ruang lingkup white-label dibahas bersama sebelum implementasi.",
+    question: "Apakah bisa white-label dan custom modul tambahan?",
+    answer: "Bisa. Identitas aplikasi dapat disesuaikan dengan logo, warna, nama aplikasi, dan domain perusahaan Anda. Modul atau integrasi tambahan seperti POS, inventory, ERP, gate pass, atau WhatsApp gateway dibahas ruang lingkupnya sebelum implementasi.",
   },
   {
-    question: "Bagaimana proses migrasi data dan training pengguna?",
-    answer: "Data lama dari Excel, CSV, Google Sheets, atau sistem sebelumnya dipetakan, dibersihkan, lalu diverifikasi. Setelah itu admin dan tim operasional dilatih secara online maupun onsite sampai siap menggunakan aplikasi.",
-  },
-  {
-    question: "Apakah support teknisi tersedia di luar Jakarta?",
-    answer: "Kunjungan teknisi dijadwalkan berdasarkan lokasi dan lingkup layanan. Area Jakarta dan sekitarnya menjadi cakupan awal; kebutuhan di luar area tersebut dikutip terpisah setelah pemeriksaan kebutuhan.",
+    question: "Bagaimana proses migrasi data, training, dan support teknisi?",
+    answer: "Data lama dari Excel, CSV, Google Sheets, atau sistem sebelumnya dipetakan, dibersihkan, lalu diverifikasi. Setelah itu tim admin, finance, dan engineering dilatih secara online maupun onsite. Dukungan kunjungan teknisi tersedia lepas maupun paket bulanan hingga 20x/bulan (area awal Jakarta dan sekitarnya).",
   },
 ];
 
@@ -198,19 +327,19 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(faqs)) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageJsonLd({ path: "/", imagePath: appImages.webPortal })) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageJsonLd({ path: "/", title: siteTitle, description: siteDescription, imagePath: appImages.tenant, thumbnailPath: appImages.tenant })) }} />
 
       <section className="hero">
         <div className="hero-orb orb-one" /><div className="hero-orb orb-two" />
         <div className="container hero-layout">
           <div className="hero-copy">
-            <Eyebrow>BUILDING MANAGEMENT, MADE CLEAR</Eyebrow>
-            <h1>Aplikasi building management<br /><span>untuk apartemen dan gedung.</span></h1>
-            <p className="hero-lead">Sistem untuk membantu pengelola apartemen dan gedung perkantoran menghubungkan tenant, tim operasional, dan pemeliharaan. Aplikasi sudah live dan bisa dicoba sebelum Anda memutuskan.</p>
-            <div className="hero-actions"><Link className="button button-lime" href="/demo">Diskusikan kebutuhan <span>↗</span></Link><Link className="text-link light-link" href="/layanan/software">Kenali layanan <span>→</span></Link><a className="text-link light-link" href={demoAppUrl} target="_blank" rel="noopener noreferrer">Demo aplikasi <span>↗</span></a></div>
-            <div className="hero-proof"><span className="proof-icon">✳</span><span>Aplikasi live &amp; white-label<br /><b>setup, migrasi data, training, support teknisi</b></span></div>
+            <Eyebrow>SOFTWARE BUILDING MANAGEMENT INDONESIA</Eyebrow>
+            <h1>Aplikasi Building Management<br /><span>untuk apartemen &amp; gedung perkantoran.</span></h1>
+            <p className="hero-lead">Software manajemen gedung terintegrasi yang menghubungkan data unit, tenant, tagihan IPL, pembayaran, keluhan, aset, dan maintenance teknisi. Aplikasi sudah live, siap di-white-label, dan dapat dikembangkan custom sesuai kebutuhan Anda.</p>
+            <div className="hero-actions"><Link className="button button-lime" href="/demo">Jadwalkan demo gratis <span>↗</span></Link><Link className="text-link light-link" href="/aplikasi-building-management">Pelajari fitur BMS <span>→</span></Link><a className="text-link light-link" href={demoAppUrl} target="_blank" rel="noopener noreferrer">Coba demo live <span>↗</span></a></div>
+            <div className="hero-proof"><span className="proof-icon">✳</span><span>Aplikasi live, white-label &amp; siap custom<br /><b>setup cepat, migrasi data, training tim, support teknisi onsite</b></span></div>
           </div>
-          <div className="hero-visual" aria-label="Tampilan BMS Web Portal untuk pengelolaan gedung">
+          <div className="hero-visual" aria-label="Tampilan aplikasi BMS Tenant dan Portal Pengelolaan Gedung SistemGedung">
             <div className="visual-glow" />
             <div className="hero-screenshot">
               <div className="hero-screenshot-bar">
@@ -218,39 +347,51 @@ export default function HomePage() {
                 <span>sistemgedung.com</span>
                 <span className="hero-live">LIVE</span>
               </div>
-              <Image src={appImages.webPortal} alt="Tampilan BMS Web Portal dengan modul tenancy, engineering, billing, akuntansi, operation, security, dan housekeeping" width={1600} height={893} sizes="(max-width: 760px) 100vw, (max-width: 980px) 50vw, 540px" priority />
+              <Image src={appImages.tenant} alt={heroImageAlt} width={1600} height={893} sizes="(max-width: 760px) 100vw, (max-width: 980px) 50vw, 540px" priority />
             </div>
-            <div className="visual-note"><span className="note-icon">↗</span><span><b>BMS Web Portal</b><small>Tampilan aplikasi live</small></span></div>
+            <div className="visual-note"><span className="note-icon">↗</span><span><b>BMS Tenant &amp; Web Portal</b><small>Tampilan aplikasi live</small></span></div>
             <div className="visual-side">BUILDING<br />OPERATIONS</div>
           </div>
         </div>
-        <div className="container hero-bottom"><span>DIRANCANG UNTUK OPERASIONAL GEDUNG</span><div><span>Apartemen</span><i /> <span>Perkantoran</span><i /> <span>Tim engineering</span></div></div>
+        <div className="container hero-bottom"><span>DIRANCANG UNTUK OPERASIONAL GEDUNG &amp; KONSULTAN PROPERTI</span><div><span>Apartemen</span><i /> <span>Perkantoran</span><i /> <span>Multi-site &amp; white-label</span></div></div>
       </section>
 
       <div className="trust-strip">
         <div className="container trust-strip-inner">
           <span><b>Live</b> &amp; siap demo</span>
           <span><b>White-label</b> brand sendiri</span>
+          <span><b>Custom modul</b> sesuai SOP</span>
           <span><b>Migrasi data</b> dibantu</span>
-          <span><b>Training</b> sampai bisa</span>
           <span><b>Support</b> remote &amp; onsite</span>
         </div>
       </div>
 
       <section className="section intro-section" id="tentang">
-        <div className="container intro-grid"><div><Eyebrow>LEBIH TERHUBUNG</Eyebrow><h2>Semua kebutuhan gedung,<br /><span>dalam satu alur kerja.</span></h2></div><div className="intro-copy"><p>Informasi penghuni, keluhan, aset, dan pekerjaan teknisi sering berjalan di tempat berbeda. SistemGedung membantu merancang pengalaman digital dan proses operasional yang saling terhubung.</p><Link className="text-link" href="/solusi">Lihat solusi untuk gedung <span>→</span></Link></div></div>
+        <div className="container intro-grid"><div><Eyebrow>SISTEM INFORMASI MANAJEMEN GEDUNG</Eyebrow><h2>Satu alur kerja dari unit<br /><span>hingga maintenance gedung.</span></h2></div><div className="intro-copy"><p>Informasi penghuni, pencatatan meter, tagihan IPL, keluhan, aset, dan pekerjaan teknisi sering berjalan di spreadsheet dan chat yang terpisah. SistemGedung menyatukan seluruh siklus operasional tersebut dalam satu sistem pengelolaan apartemen dan gedung perkantoran yang terhubung.</p><Link className="text-link" href="/aplikasi-pengelolaan-apartemen">Lihat alur pengelolaan apartemen <span>→</span></Link></div></div>
+        <div className="container">
+          <div className="flow-chain-grid">
+            {connectedFlow.map((item) => (
+              <article className="flow-chain-card" key={item.step}>
+                <span className="flow-chain-step">{item.step}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+                <Link href={item.href}>{item.linkLabel} <span>→</span></Link>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="section capability-section" id="keunggulan">
-        <div className="container"><div className="section-heading"><div><Eyebrow>PLATFORM &amp; LAYANAN</Eyebrow><h2>Mulai dari kebutuhan<br />operasional Anda.</h2></div><p>Ruang lingkup dapat dibahas dan disesuaikan dengan proses pengelolaan properti.</p></div>
-          <div className="capability-grid">{capabilities.map((item) => <article className="capability-card" key={item.n}><div className="cap-icon">{item.n === "01" ? "↗" : item.n === "02" ? "⌘" : "◎"}</div><span className="card-number">{item.n} / 03</span><h3>{item.title}</h3><p>{item.text}</p><Link href="/layanan/software" aria-label={`Pelajari ${item.title}`}>↗</Link></article>)}</div>
+        <div className="container"><div className="section-heading"><div><Eyebrow>DIGITALISASI OPERASIONAL GEDUNG</Eyebrow><h2>Sistem informasi pengelolaan<br />apartemen &amp; komersial.</h2></div><p>Mulai dari modul inti yang sudah berjalan, lalu sesuaikan ruang lingkup dan hak akses dengan tata kelola properti Anda.</p></div>
+          <div className="capability-grid">{capabilities.map((item) => <article className="capability-card" key={item.n}><div className="cap-icon">{item.n === "01" ? "↗" : item.n === "02" ? "⌘" : "◎"}</div><span className="card-number">{item.n} / 03</span><h3>{item.title}</h3><p>{item.text}</p><Link href={item.href} aria-label={`Pelajari ${item.title}`}>↗</Link></article>)}</div>
           <div className="proof-stats">{proofStats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span><p>{stat.detail}</p></div>)}</div>
         </div>
       </section>
 
       <section className="section services-showcase" id="layanan">
         <div className="container">
-          <div className="section-heading"><div><Eyebrow>LAYANAN UNGGULAN</Eyebrow><h2>Aplikasi siap pakai,<br /><span>bisa juga custom.</span></h2></div><p>Pilih modul yang paling dekat dengan kebutuhan Anda. Semua dapat dibahas, disesuaikan, dan diimplementasikan bertahap.</p></div>
+          <div className="section-heading"><div><Eyebrow>MODUL &amp; LAYANAN UNGGULAN</Eyebrow><h2>Aplikasi siap pakai,<br /><span>white-label, dan bisa custom.</span></h2></div><p>Software manajemen gedung terintegrasi untuk pengelola internal, P3SRS, developer, hingga konsultan properti multi-site.</p></div>
           <div className="service-showcase-grid">
             {featuredServices.map((service) => (
               <article className="service-showcase-card" key={service.title}>
@@ -263,15 +404,37 @@ export default function HomePage() {
             ))}
           </div>
           <div className="services-editorial">
-            <div><Eyebrow>KENAPA APLIKASI LIVE</Eyebrow><h3>Bangun dari nol butuh waktu. Mulai dari yang sudah berjalan lebih cepat.</h3></div>
-            <p>Membangun aplikasi operasional dari nol bisa memakan waktu berbulan-bulan dan biaya besar. Dengan aplikasi yang sudah live, Anda dapat mencoba alur kerja lebih awal, memetakan kebutuhan nyata, lalu menyesuaikan modul, brand, dan integrasi sesuai prioritas operasional.</p>
+            <div><Eyebrow>POSISI SISTEMGEDUNG</Eyebrow><h3>Siap pakai seperti SaaS, fleksibel seperti software custom.</h3></div>
+            <p>Membangun aplikasi gedung dari nol memakan waktu berbulan-bulan, sementara SaaS kaku sering memaksa tim mengubah SOP yang sudah berjalan. Dengan SistemGedung, Anda memulai dari aplikasi building management yang sudah live, memasang brand perusahaan (white-label), lalu menambahkan modul khusus sesuai prioritas operasional.</p>
+          </div>
+          <div className="comparison-wrap">
+            <table className="comparison-table">
+              <thead>
+                <tr>
+                  <th>Aspek Evaluasi</th>
+                  <th>Excel &amp; Chat Manual</th>
+                  <th>SaaS Properti Standar</th>
+                  <th>SistemGedung (BMS Live + Custom)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {positioningComparison.map((row) => (
+                  <tr key={row.aspect}>
+                    <td><strong>{row.aspect}</strong></td>
+                    <td>{row.manual}</td>
+                    <td>{row.saas}</td>
+                    <td className="comparison-highlight">{row.sistemgedung}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
       <section className="section tech-section" id="teknologi">
         <div className="container">
-          <div className="section-heading"><div><Eyebrow>TEKNOLOGI MODERN</Eyebrow><h2>Dibangun dengan stack<br /><span>yang siap berkembang.</span></h2></div><p>Cepat, aman, dan dapat dibuka dari HP maupun laptop untuk tim lapangan, admin, dan pengelola.</p></div>
+          <div className="section-heading"><div><Eyebrow>ARSITEKTUR &amp; TEKNOLOGI</Eyebrow><h2>Software building management<br /><span>dengan stack modern.</span></h2></div><p>Cepat, aman, dan dapat diakses dari laptop maupun mobile untuk admin, tim engineering, security, dan penghuni.</p></div>
           <div className="tech-grid">
             {techGroups.map((group) => (
               <article className="tech-card" key={group.title}>
@@ -280,6 +443,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          <p className="pricing-term">Ingin mengetahui detail arsitektur, isolasi data multi-site, dan opsi integrasi? <Link href="/software-building-management">Pelajari spesifikasi software building management <span>→</span></Link></p>
         </div>
       </section>
 
@@ -287,7 +451,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-heading go-live-heading">
             <div><Eyebrow>PROSES IMPLEMENTASI</Eyebrow><h2>Dari Demo ke Go-Live<br /><span>dalam Hitungan Hari</span></h2></div>
-            <p>Karena aplikasinya sudah jadi dan live, Anda tidak menunggu development berbulan-bulan.</p>
+            <p>Karena aplikasi building management sudah jadi dan live, tim Anda tidak perlu menunggu development berbulan-bulan.</p>
           </div>
           <div className="go-live-grid">
             {goLiveSteps.map((step) => (
@@ -307,7 +471,7 @@ export default function HomePage() {
 
       <section className="section live-demo-section" id="demo">
         <div className="container">
-          <div className="section-heading"><div><Eyebrow>BUKAN JANJI, BUKTIKAN</Eyebrow><h2>Klik &amp; coba<br /><span>demo aplikasinya.</span></h2></div><p>Buka demo live atau telusuri tampilan portal untuk melihat alur kerja sebelum memulai implementasi.</p></div>
+          <div className="section-heading"><div><Eyebrow>BUKAN JANJI, BUKTIKAN</Eyebrow><h2>Klik &amp; coba<br /><span>demo aplikasinya.</span></h2></div><p>Buka demo live, jelajahi simulasi portal per peran, dan lihat contoh struktur laporan operasional gedung.</p></div>
           <div className="live-demo-grid">
             {liveDemos.map((demo) => (
               <article className="live-demo-card" key={demo.title}>
@@ -322,12 +486,36 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          <div className="report-preview-grid">
+            {reportSamples.map((report) => (
+              <article className="report-preview-card" key={report.title}>
+                <div className="report-preview-head">
+                  <span>{report.tag}</span>
+                  <small>Contoh output modul</small>
+                </div>
+                <h3>{report.title}</h3>
+                <p>{report.summary}</p>
+                <div className="table-scroll">
+                  <table className="report-preview-table">
+                    <thead>
+                      <tr>{report.columns.map((col) => <th key={col}>{col}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {report.rows.map((row) => (
+                        <tr key={row[0]}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="section app-download-section" id="aplikasi">
         <div className="container">
-          <div className="section-heading"><div><Eyebrow>EKOSISTEM APLIKASI</Eyebrow><h2>Tiga aplikasi,<br /><span>satu alur operasional.</span></h2></div><p>BMS Web Portal untuk pengelola, BMS Support untuk tim lapangan, dan BMS Tenant untuk penghuni. Aplikasi Support dan Tenant tersedia melalui Google Play closed testing.</p></div>
+          <div className="section-heading"><div><Eyebrow>EKOSISTEM APLIKASI</Eyebrow><h2>Tiga aplikasi,<br /><span>satu alur operasional.</span></h2></div><p>BMS Web Portal untuk pengelola, BMS Support untuk tim engineering &amp; lapangan, dan BMS Tenant untuk penghuni. Aplikasi Support dan Tenant tersedia melalui Google Play closed testing.</p></div>
           <AppShowcase />
           <div className="app-download-help"><p><strong>Belum terdaftar sebagai tester?</strong> Isi email pada formulir uji coba sebelum mengunduh BMS Support atau BMS Tenant lewat Google Play. Web portal dapat dibuka langsung melalui demo aplikasi.</p><Link href="/demo">Daftarkan email uji coba <span>→</span></Link></div>
         </div>
@@ -351,7 +539,7 @@ export default function HomePage() {
           </div>
           <div className="services-editorial bundle-details">
             <div><Eyebrow>TERMASUK DALAM PAKET LENGKAP</Eyebrow><h3>Aplikasi, server, dan support untuk pengelolaan banyak site.</h3></div>
-            <p>Paket lengkap menggabungkan web portal, aplikasi mobile engineering dan tenant, VPS, serta pendampingan teknisi. Seluruh modul berjalan dalam satu sistem dengan akses dan isolasi data per site, dirancang untuk perusahaan konsultan pengelolaan gedung yang menangani banyak klien.</p>
+            <p>Paket lengkap menggabungkan web portal, aplikasi mobile engineering dan tenant, VPS, serta pendampingan teknisi. Seluruh modul berjalan dalam satu sistem dengan akses dan isolasi data per site, dirancang untuk pengelola gedung maupun perusahaan konsultan properti yang menangani banyak klien.</p>
           </div>
           <div className="tech-grid bundle-module-grid">
             {bundleHighlights.map((group) => (
@@ -361,13 +549,13 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <p className="pricing-term">Masa berlangganan minimum 12 bulan. Domain, pajak, dan kebutuhan integrasi dikonfirmasi setelah asesmen.</p>
+          <p className="pricing-term">Masa berlangganan minimum 12 bulan. Lisensi aplikasi saja mulai Rp2.000.000/bulan. Domain, pajak, dan kebutuhan integrasi dikonfirmasi setelah asesmen.</p>
         </div>
       </section>
 
       <section className="section support-types-section">
         <div className="container">
-          <div className="section-heading"><div><Eyebrow>JENIS SUPPORT</Eyebrow><h2>Dukungan sesuai<br /><span>kebutuhan bisnis.</span></h2></div><p>Bukan hanya datang saat error. Kami bantu dari pindah data, melatih tim, sampai menambah modul baru.</p></div>
+          <div className="section-heading"><div><Eyebrow>JENIS SUPPORT &amp; IMPLEMENTASI</Eyebrow><h2>Dukungan sesuai<br /><span>kebutuhan bisnis.</span></h2></div><p>Bukan hanya datang saat error. Kami bantu dari migrasi data, melatih tim, sampai pengembangan modul baru.</p></div>
           <div className="support-types-grid">
             {supportTypes.map((support) => (
               <article className="support-type-card" key={support.n}>
@@ -384,14 +572,50 @@ export default function HomePage() {
 
       <section className="section testimonial-section">
         <div className="container">
-          <div className="section-heading"><div><Eyebrow>SKENARIO PENGGUNAAN</Eyebrow><h2>Apa yang biasanya<br /><span>jadi prioritas pengelola.</span></h2></div><p>Ilustrasi manfaat berdasarkan kebutuhan umum pengelolaan gedung, bukan klaim pelanggan.</p></div>
+          <div className="section-heading"><div><Eyebrow>SKENARIO IMPLEMENTASI</Eyebrow><h2>Bagaimana sistem bekerja<br /><span>di tiap jenis properti.</span></h2></div><p>Ilustrasi perubahan alur kerja sebelum dan sesudah implementasi (ilustrasi skenario operasional, bukan klaim pelanggan).</p></div>
           <div className="testimonial-grid">
-            {testimonials.map((item) => (
-              <article className="testimonial-card" key={item.role}>
-                <p>&ldquo;{item.quote}&rdquo;</p>
-                <div><b>{item.role}</b><span>{item.note}</span></div>
+            {scenarios.map((item) => (
+              <article className="testimonial-card scenario-card" key={item.segment}>
+                <span className="scenario-badge">{item.segment}</span>
+                <div className="scenario-compare">
+                  <div><small>SEBELUMNYA</small><p>{item.before}</p></div>
+                  <div><small>DENGAN SISTEMGEDUNG</small><p>{item.after}</p></div>
+                </div>
+                <div className="scenario-foot">
+                  <span>Ilustrasi skenario</span>
+                  <Link href={item.href}>{item.cta} <span>→</span></Link>
+                </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section seo-hub-section" id="solusi-khusus">
+        <div className="container">
+          <div className="section-heading">
+            <div><Eyebrow>JELAJAHI SOLUSI &amp; PANDUAN</Eyebrow><h2>Temukan modul dan panduan<br /><span>sesuai kebutuhan gedung Anda.</span></h2></div>
+            <Link className="text-link" href="/artikel">Lihat semua panduan <span>→</span></Link>
+          </div>
+          <div className="seo-hub-grid">
+            {solutionDirectory.map((item) => (
+              <Link className="seo-hub-card" href={item.href} key={item.href}>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+                <span>Buka halaman ↗</span>
+              </Link>
+            ))}
+          </div>
+          <div className="pillar-guides-wrap">
+            <Eyebrow>PANDUAN BUILDING MANAGEMENT</Eyebrow>
+            <div className="pillar-guides-grid">
+              {pillarGuides.map((guide) => (
+                <Link className="pillar-guide-link" href={guide.href} key={guide.href}>
+                  <strong>{guide.title}</strong>
+                  <span>{guide.desc}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -417,8 +641,8 @@ export default function HomePage() {
           <div>
             <Eyebrow>DEMO 100% GRATIS</Eyebrow>
             <h2>Coba demonya dulu,<br /><span>bayar kalau cocok.</span></h2>
-            <p>Masih ragu? Buka demo live, lihat portal tenant dan admin, atau ceritakan kebutuhan Anda. Kami bantu memetakan langkah paling masuk akal.</p>
-            <ul className="final-cta-points"><li>Demo live tanpa daftar</li><li>Setup, migrasi, dan training dibantu</li><li>Teknisi bisa datang ke lokasi</li></ul>
+            <p>Masih ragu? Buka demo live, lihat portal tenant, admin, dan teknisi, atau ceritakan kebutuhan white-label dan custom Anda. Kami bantu memetakan langkah paling masuk akal.</p>
+            <ul className="final-cta-points"><li>Demo live tanpa daftar</li><li>Setup, migrasi, dan training dibantu</li><li>Bisa white-label &amp; custom modul</li><li>Teknisi bisa datang ke lokasi</li></ul>
             <div className="go-live-actions"><a className="button button-dark" href={demoAppUrl} target="_blank" rel="noopener noreferrer">Buka demo aplikasi <span>↗</span></a><Link className="text-link" href="/portal">Lihat portal demo <span>→</span></Link></div>
           </div>
           <DemoForm />

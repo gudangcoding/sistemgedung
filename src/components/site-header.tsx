@@ -12,11 +12,11 @@ export function SiteHeader() {
         </Link>
         <nav className="main-nav" aria-label="Navigasi utama">
           <a href={homeUrl}>Home</a>
-          <Link href="/layanan/software">Jasa aplikasi</Link>
-          <Link href="/#keunggulan">Keunggulan</Link>
-          <Link href="/#teknologi">Teknologi</Link>
-          <Link href="/#proses">Proses</Link>
-          <Link href="/harga">Paket & harga</Link>
+          <Link href="/aplikasi-building-management">Aplikasi BMS</Link>
+          <Link href="/jasa-pembuatan-aplikasi-gedung">Jasa Custom</Link>
+          <Link href="/solusi">Solusi</Link>
+          <Link href="/harga">Paket &amp; harga</Link>
+          <Link href="/artikel">Panduan</Link>
           <Link href="/berita">Berita</Link>
           <Link href="/#faq">FAQ</Link>
           <a className="nav-demo" href={demoAppUrl} target="_blank" rel="noopener noreferrer">Demo aplikasi <span aria-hidden="true">↗</span></a>
@@ -25,9 +25,16 @@ export function SiteHeader() {
         <details className="mobile-nav">
           <summary aria-label="Buka navigasi">☰</summary>
           <div className="mobile-menu">
-            <a href={homeUrl}>Home</a><Link href="/layanan/software">Jasa aplikasi</Link><Link href="/#keunggulan">Keunggulan</Link><Link href="/#teknologi">Teknologi</Link>
-            <Link href="/#proses">Proses</Link><Link href="/harga">Paket & harga</Link><Link href="/berita">Berita</Link>
-            <Link href="/#faq">FAQ</Link><Link href="/#aplikasi">Aplikasi SistemGedung</Link><Link href="/demo#form-diskusi">Diskusikan kebutuhan</Link>
+            <a href={homeUrl}>Home</a>
+            <Link href="/aplikasi-building-management">Aplikasi BMS</Link>
+            <Link href="/jasa-pembuatan-aplikasi-gedung">Jasa Custom &amp; White-Label</Link>
+            <Link href="/solusi">Solusi Properti</Link>
+            <Link href="/harga">Paket &amp; harga</Link>
+            <Link href="/artikel">Artikel &amp; Panduan</Link>
+            <Link href="/berita">Berita</Link>
+            <Link href="/#faq">FAQ</Link>
+            <Link href="/#aplikasi">Aplikasi SistemGedung</Link>
+            <Link href="/demo#form-diskusi">Diskusikan kebutuhan</Link>
             <a href={demoAppUrl} target="_blank" rel="noopener noreferrer">Demo aplikasi ↗</a>
           </div>
         </details>

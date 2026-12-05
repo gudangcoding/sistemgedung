@@ -62,6 +62,7 @@ export default async function BeritaDetailPage({ params }: Props) {
               path: `/berita/${item.slug}`,
               imagePath: beritaOgImage(item.slug),
               section: item.category,
+              keywords: item.keywords,
             }),
           ),
         }}

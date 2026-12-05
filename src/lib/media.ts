@@ -1,7 +1,9 @@
 export const beritaImage = (slug: string) => `/images/berita/${slug}.webp`;
 export const beritaOgImage = (slug: string) => `/images/berita/${slug}-og.png`;
-export const artikelImage = (slug: string) => `/images/artikel/${slug}.webp`;
-export const artikelOgImage = (slug: string) => `/images/artikel/${slug}-og.png`;
+export const artikelImage = (slug: string, fallbackSlug?: string) =>
+  `/images/artikel/${fallbackSlug ?? slug}.webp`;
+export const artikelOgImage = (slug: string, fallbackSlug?: string) =>
+  `/images/artikel/${fallbackSlug ?? slug}-og.png`;
 
 export const solutionImages = {
   apartemen: "/images/solusi/apartemen.webp",

@@ -1,27 +1,34 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/content/articles";
 import berita from "@/content/berita.json";
-import { appImages, artikelOgImage, beritaOgImage } from "@/lib/media";
+import { appImages, artikelOgImage, beritaOgImage, serviceImages, solutionImages } from "@/lib/media";
 import { contentUpdatedAt, siteUrl } from "@/lib/site";
 
 const staticPages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; lastModified?: string; images?: string[] }[] = [
-  { path: "", priority: 1, changeFrequency: "weekly", images: [appImages.webPortal] },
-  { path: "/layanan/software", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00" },
-  { path: "/aplikasi-pengelolaan-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-04T08:00:00+07:00" },
-  { path: "/software-pengelolaan-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-04T08:00:00+07:00" },
-  { path: "/layanan/operasional", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/sewa-aplikasi-manajemen-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00" },
-  { path: "/fitur/tagihan-ipl-apartemen", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00" },
-  { path: "/fitur/pencatatan-meter-gedung", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00" },
-  { path: "/fitur/keluhan-penghuni-apartemen", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00" },
-  { path: "/harga", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00" },
-  { path: "/solusi", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/solusi/apartemen", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00" },
-  { path: "/aplikasi-pengelolaan-apartemen", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-25T08:00:00+07:00" },
-  { path: "/software-pengelolaan-apartemen", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-25T08:00:00+07:00" },
-  { path: "/solusi/perkantoran", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/artikel", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/berita", priority: 0.8, changeFrequency: "weekly" },
+  { path: "", priority: 1, changeFrequency: "weekly", lastModified: "2026-12-05T08:00:00+07:00", images: [appImages.tenant, appImages.webPortal, appImages.support] },
+  { path: "/aplikasi-building-management", priority: 0.95, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [appImages.webPortal, appImages.tenant] },
+  { path: "/aplikasi-manajemen-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [solutionImages.perkantoran] },
+  { path: "/software-building-management", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [serviceImages.software] },
+  { path: "/aplikasi-pengelolaan-apartemen", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [appImages.tenant, solutionImages.apartemen] },
+  { path: "/aplikasi-maintenance-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [appImages.support] },
+  { path: "/sistem-billing-apartemen", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [appImages.tenant, solutionImages.apartemen] },
+  { path: "/aplikasi-portal-tenant", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [appImages.tenant] },
+  { path: "/jasa-pembuatan-aplikasi-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [serviceImages.software] },
+  { path: "/layanan/software", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00", images: [serviceImages.software, appImages.tenant] },
+  { path: "/aplikasi-pengelolaan-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-04T08:00:00+07:00", images: [solutionImages.apartemen] },
+  { path: "/software-pengelolaan-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-04T08:00:00+07:00", images: [solutionImages.apartemen] },
+  { path: "/layanan/operasional", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [serviceImages.operasional] },
+  { path: "/sewa-aplikasi-manajemen-gedung", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00", images: [serviceImages.software] },
+  { path: "/fitur/tagihan-ipl-apartemen", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00", images: [appImages.tenant] },
+  { path: "/fitur/pencatatan-meter-gedung", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00", images: [serviceImages.software] },
+  { path: "/fitur/keluhan-penghuni-apartemen", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00", images: [appImages.tenant] },
+  { path: "/harga", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [appImages.webPortal] },
+  { path: "/solusi", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [solutionImages.perkantoran, appImages.tenant] },
+  { path: "/solusi/apartemen", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-11-04T08:00:00+07:00", images: [appImages.tenant, solutionImages.apartemen] },
+  { path: "/software-pengelolaan-apartemen", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-25T08:00:00+07:00", images: [solutionImages.apartemen] },
+  { path: "/solusi/perkantoran", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-05T08:00:00+07:00", images: [solutionImages.perkantoran] },
+  { path: "/artikel", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-05T08:00:00+07:00" },
+  { path: "/berita", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-12-05T08:00:00+07:00" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,8 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: new URL(`/artikel/${article.slug}`, siteUrl).toString(),
       lastModified: contentUpdatedAt,
       changeFrequency: "monthly" as const,
-      priority: 0.6,
-      images: [new URL(artikelOgImage(article.slug), siteUrl).toString()],
+      priority: 0.7,
+      images: [new URL(artikelOgImage(article.slug, article.imageSlug), siteUrl).toString()],
     })),
     ...berita.map((article) => ({
       url: new URL(`/berita/${article.slug}`, siteUrl).toString(),

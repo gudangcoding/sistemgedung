@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
-import { solutionImages } from "@/lib/media";
+import { appImages } from "@/lib/media";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
   serializeJsonLd,
   siteName,
   siteOrigin,
+  webPageJsonLd,
 } from "@/lib/site";
 
 const pagePath = "/aplikasi-pengelolaan-apartemen";
@@ -16,7 +17,7 @@ const pageTitle = "Aplikasi Pengelolaan Apartemen";
 const pageDescription =
   "Aplikasi pengelolaan apartemen untuk mengelola unit, tenant, tagihan IPL, keluhan penghuni, work order, dan aset dalam satu sistem. Coba demo aplikasinya.";
 const heroImageAlt =
-  "Tampilan aplikasi pengelolaan apartemen untuk data tenant, tagihan, pembayaran, dan layanan penghuni";
+  "Tampilan aplikasi pengelolaan apartemen BMS Tenant untuk data unit, tagihan IPL, pembayaran, deposit, dan layanan penghuni";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -41,13 +42,16 @@ export const metadata: Metadata = {
     title: `${pageTitle} | ${siteName}`,
     description: pageDescription,
     url: pagePath,
-    images: [{ url: solutionImages.apartemen, width: 1600, height: 893, alt: heroImageAlt }],
+    images: [{ url: appImages.tenant, width: 1600, height: 893, alt: heroImageAlt }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${pageTitle} | ${siteName}`,
     description: pageDescription,
-    images: [{ url: solutionImages.apartemen, alt: heroImageAlt }],
+    images: [{ url: appImages.tenant, alt: heroImageAlt }],
+  },
+  other: {
+    thumbnail: `${siteOrigin}${appImages.tenant}`,
   },
 };
 
@@ -92,7 +96,7 @@ const serviceJsonLd = {
   serviceType: "Aplikasi pengelolaan apartemen untuk operasional properti",
   description: pageDescription,
   url: `${siteOrigin}${pagePath}`,
-  image: `${siteOrigin}${solutionImages.apartemen}`,
+  image: `${siteOrigin}${appImages.tenant}`,
   provider: { "@id": `${siteOrigin}/#organization` },
   areaServed: { "@type": "Country", name: "Indonesia" },
   audience: { "@type": "BusinessAudience", audienceType: "Pengelola apartemen dan P3SRS" },
@@ -156,6 +160,20 @@ export default function AplikasiPengelolaanApartemenPage() {
     <article>
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            webPageJsonLd({
+              path: pagePath,
+              title: `${pageTitle} | ${siteName}`,
+              description: pageDescription,
+              imagePath: appImages.tenant,
+              thumbnailPath: appImages.tenant,
+            }),
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceJsonLd) }}
       />
       <script
@@ -191,7 +209,7 @@ export default function AplikasiPengelolaanApartemenPage() {
           </p>
           <div className="page-visual">
             <Image
-              src={solutionImages.apartemen}
+              src={appImages.tenant}
               alt={heroImageAlt}
               width={1600}
               height={893}
@@ -260,6 +278,9 @@ export default function AplikasiPengelolaanApartemenPage() {
           <div className="services-editorial">
             <div><Eyebrow>TOPIK TERKAIT</Eyebrow><h3>Lanjutkan dari alur yang paling Anda butuhkan.</h3></div>
             <div className="feature-related-links">
+              <Link className="text-link" href="/sistem-billing-apartemen">Sistem billing apartemen <span>→</span></Link>
+              <Link className="text-link" href="/aplikasi-portal-tenant">Aplikasi portal tenant <span>→</span></Link>
+              <Link className="text-link" href="/aplikasi-maintenance-gedung">Aplikasi maintenance gedung <span>→</span></Link>
               <Link className="text-link" href="/fitur/tagihan-ipl-apartemen">Aplikasi tagihan IPL apartemen <span>→</span></Link>
               <Link className="text-link" href="/fitur/keluhan-penghuni-apartemen">Keluhan penghuni apartemen <span>→</span></Link>
               <Link className="text-link" href="/artikel/digitalisasi-operasional-apartemen">Digitalisasi operasional apartemen <span>→</span></Link>

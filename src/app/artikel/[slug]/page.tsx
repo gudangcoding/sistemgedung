@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find((item) => item.slug === slug);
   if (!article) return {};
-  const image = artikelOgImage(article.slug);
+  const image = artikelOgImage(article.slug, article.imageSlug);
   return {
     title: article.title,
     description: article.summary,
@@ -46,6 +46,8 @@ export default async function ArticlePage({ params }: Props) {
   const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
 
+  const otherArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
+
   return (
     <article className="article-detail">
       <script
@@ -56,8 +58,9 @@ export default async function ArticlePage({ params }: Props) {
               title: article.title,
               description: article.summary,
               path: `/artikel/${article.slug}`,
-              imagePath: artikelOgImage(article.slug),
+              imagePath: artikelOgImage(article.slug, article.imageSlug),
               section: article.category,
+              keywords: article.keywords,
             }),
           ),
         }}
@@ -84,12 +87,12 @@ export default async function ArticlePage({ params }: Props) {
         </div>
         <figure className="article-hero-media">
           <Image
-            src={artikelImage(article.slug)}
+            src={artikelImage(article.slug, article.imageSlug)}
             alt={`Ilustrasi ${article.category}: ${article.title}`}
             width={1200}
             height={630}
             sizes="(max-width: 1180px) 100vw, 1180px"
-            preload
+            priority
           />
         </figure>
         <div className="article-layout">
@@ -103,9 +106,30 @@ export default async function ArticlePage({ params }: Props) {
               </section>
             ))}
             <div className="article-note">Informasi ini bersifat panduan umum. Sesuaikan keputusan dengan kondisi gedung, panduan teknis, dan ketentuan yang berlaku.</div>
-            <Link className="text-link" href="/layanan/software">Pelajari layanan SistemGedung <span>→</span></Link>
+            <div className="feature-related-links">
+              {article.relatedSolutions?.map((link) => (
+                <Link className="text-link" href={link.href} key={link.href}>{link.label} <span>→</span></Link>
+              ))}
+              <Link className="text-link" href="/aplikasi-building-management">Pelajari aplikasi building management <span>→</span></Link>
+              <Link className="text-link" href="/demo">Jadwalkan demo gratis <span>↗</span></Link>
+            </div>
           </div>
         </div>
+        {otherArticles.length > 0 && (
+          <section className="read-also">
+            <div className="section-heading"><div><Eyebrow>PANDUAN LAINNYA</Eyebrow><h2>Baca juga.</h2></div><Link className="text-link" href="/artikel">Semua artikel <span>→</span></Link></div>
+            <div className="read-also-grid">
+              {otherArticles.map((related) => (
+                <Link className="read-also-card" href={`/artikel/${related.slug}`} key={related.slug}>
+                  <span>{related.category}</span>
+                  <h3>{related.title}</h3>
+                  <p>{related.summary}</p>
+                  <b>Baca panduan <span>↗</span></b>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </article>
   );

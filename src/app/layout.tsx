@@ -4,11 +4,13 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { appImages } from "@/lib/media";
 import {
   organizationJsonLd,
   serializeJsonLd,
   siteDescription,
   siteName,
+  siteOrigin,
   siteTitle,
   siteUrl,
   softwareApplicationJsonLd,
@@ -28,18 +30,17 @@ export const metadata: Metadata = {
   publisher: siteName,
   category: "Building management software",
   keywords: [
-    "software building management Indonesia",
     "aplikasi building management",
-    "aplikasi kelola apartemen",
+    "software building management",
     "aplikasi manajemen gedung",
-    "sistem operasional gedung",
-    "software pengelola apartemen",
+    "sistem informasi manajemen gedung",
+    "software manajemen gedung",
     "aplikasi pengelolaan apartemen",
-    "software pengelolaan apartemen",
-    "sistem pengelolaan apartemen",
-    "sistem manajemen apartemen",
-    "aplikasi tenant gedung",
-    "maintenance gedung",
+    "aplikasi maintenance gedung",
+    "sistem billing apartemen",
+    "aplikasi portal tenant",
+    "jasa pembuatan aplikasi gedung",
+    "aplikasi building management white-label",
     "sistemgedung",
   ],
   alternates: { canonical: "/" },
@@ -57,11 +58,16 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: "/",
+    images: [{ url: appImages.tenant, width: 1600, height: 893, alt: "Tampilan aplikasi BMS Tenant SistemGedung untuk penghuni apartemen dan gedung" }],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
+    images: [appImages.tenant],
+  },
+  other: {
+    thumbnail: `${siteOrigin}${appImages.tenant}`,
   },
   robots: {
     index: true,
