@@ -31,8 +31,14 @@ export function SiteFooter() {
           <Link href="/aplikasi-pengelolaan-apartemen">Aplikasi pengelolaan apartemen</Link>
           <Link href="/software-pengelolaan-apartemen">Software pengelolaan apartemen</Link>
           <Link href="/sistem-billing-apartemen">Sistem billing apartemen</Link>
+          <Link href="/software-billing-apartemen">Software billing apartemen</Link>
           <Link href="/aplikasi-maintenance-gedung">Aplikasi maintenance gedung</Link>
+          <Link href="/aplikasi-engineering-gedung">Aplikasi engineering gedung</Link>
+          <Link href="/aplikasi-housekeeping">Aplikasi housekeeping</Link>
+          <Link href="/aplikasi-security-gedung">Aplikasi security gedung</Link>
+          <Link href="/aplikasi-pengelolaan-aset">Aplikasi pengelolaan aset</Link>
           <Link href="/aplikasi-portal-tenant">Aplikasi portal tenant</Link>
+          <Link href="/aplikasi-tenant-apartemen">Aplikasi tenant apartemen</Link>
           <Link href="/solusi/apartemen">Solusi apartemen</Link>
           <Link href="/solusi/perkantoran">Solusi gedung perkantoran</Link>
           <Link href="/fitur/tagihan-ipl-apartemen">Tagihan IPL apartemen</Link>

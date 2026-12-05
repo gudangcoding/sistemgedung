@@ -176,13 +176,33 @@ const reportSamples = [
     ],
   },
   {
-    tag: "ENGINEERING & ASSET",
+    tag: "ENGINEERING & CMMS",
     title: "Kepatuhan Preventive Maintenance & WO",
-    summary: "Mengukur work order selesai, aset yang sudah diinspeksi sesuai jadwal, dan temuan lapangan teknisi.",
+    summary: "Mengukur work order selesai, aset MEP yang sudah diinspeksi sesuai jadwal, dan temuan lapangan teknisi.",
     columns: ["Kategori", "Jadwal / Masuk", "Selesai", "Status"],
     rows: [
       ["PM Chiller, Lift & Genset", "48 item", "46 item", "95,8% on-time"],
       ["Work Order Komplain Unit", "64 tiket", "59 tiket", "5 proses"],
+    ],
+  },
+  {
+    tag: "HOUSEKEEPING & SECURITY",
+    title: "Checklist Zona Kebersihan & Patroli",
+    summary: "Memastikan inspeksi area publik oleh housekeeping serta patroli titik rawan oleh security berjalan tiap shift.",
+    columns: ["Divisi Lapangan", "Target Harian", "Tercatat", "Temuan Eskalasi"],
+    rows: [
+      ["Housekeeping (18 Zona)", "54 checklist", "52 checklist", "2 lampu padam"],
+      ["Security (12 Titik)", "36 patroli", "36 patroli", "1 pintu darurat"],
+    ],
+  },
+  {
+    tag: "MULTI-SITE KONSULTAN",
+    title: "Ringkasan Konsolidasi Portofolio Gedung",
+    summary: "Tampilan ringkas bagi building manager dan konsultan properti untuk memantau beberapa site dalam satu akun.",
+    columns: ["Site Gedung", "Unit / Tenant", "Tiket Aktif", "Kepatuhan PM"],
+    rows: [
+      ["Tower Hunian A & B", "600 unit", "14 tiket", "96,2%"],
+      ["Office Tower CBD", "48 tenant", "6 tiket", "98,0%"],
     ],
   },
 ];
@@ -192,16 +212,23 @@ const solutionDirectory = [
   { title: "Aplikasi Manajemen Gedung", desc: "Koordinasi admin, engineering, housekeeping & security.", href: "/aplikasi-manajemen-gedung" },
   { title: "Software Building Management", desc: "Arsitektur Next.js, PostgreSQL/MySQL, API & white-label.", href: "/software-building-management" },
   { title: "Aplikasi Pengelolaan Apartemen", desc: "Operasional unit, penghuni, P3SRS & layanan apartemen.", href: "/aplikasi-pengelolaan-apartemen" },
-  { title: "Aplikasi Maintenance Gedung", desc: "Work order teknisi, aset MEP & preventive maintenance.", href: "/aplikasi-maintenance-gedung" },
-  { title: "Sistem Billing Apartemen", desc: "IPL, pencatatan meter, VA/QRIS & akuntansi properti.", href: "/sistem-billing-apartemen" },
-  { title: "Aplikasi Portal Tenant", desc: "Portal mandiri penghuni untuk tagihan, keluhan & info.", href: "/aplikasi-portal-tenant" },
+  { title: "Software Billing Apartemen", desc: "Otomasi invoice IPL, meter, QRIS/VA & jurnal akuntansi.", href: "/software-billing-apartemen" },
+  { title: "Aplikasi Engineering Gedung", desc: "Work order teknisi, logsheet ruang mesin & inspeksi MEP.", href: "/aplikasi-engineering-gedung" },
+  { title: "Aplikasi Housekeeping", desc: "Jadwal kebersihan per zona, checklist & eskalasi temuan.", href: "/aplikasi-housekeeping" },
+  { title: "Aplikasi Security Gedung", desc: "Patroli pos keamanan, log insiden & gate pass pengunjung.", href: "/aplikasi-security-gedung" },
+  { title: "Aplikasi Pengelolaan Aset", desc: "Master aset MEP, kartu riwayat servis, garansi & vendor.", href: "/aplikasi-pengelolaan-aset" },
+  { title: "Aplikasi Tenant Apartemen", desc: "Tagihan IPL, bayar online, komplain & berita penghuni.", href: "/aplikasi-tenant-apartemen" },
+  { title: "Aplikasi Maintenance Gedung", desc: "CMMS, preventive maintenance & perbaikan fasilitas.", href: "/aplikasi-maintenance-gedung" },
   { title: "Jasa Pembuatan Aplikasi Gedung", desc: "Pengembangan modul custom & rebranding white-label.", href: "/jasa-pembuatan-aplikasi-gedung" },
 ];
 
 const pillarGuides = [
-  { title: "Apa itu Building Management System?", desc: "Pengertian, modul inti, dan cara kerja BMS modern.", href: "/artikel/apa-itu-building-management-system" },
-  { title: "Perbedaan BMS dan Property Management System", desc: "Kapan gedung butuh BMS, PMS, atau keduanya terintegrasi.", href: "/artikel/perbedaan-bms-dan-property-management-system" },
+  { title: "Apa itu Building Management System (BMS)?", desc: "Pengertian, modul inti, dan cara kerja BMS modern.", href: "/artikel/apa-itu-building-management-system" },
+  { title: "Facility Management System (FMS)", desc: "Menyatukan aset, engineering, housekeeping, security & vendor.", href: "/artikel/apa-itu-facility-management-system" },
+  { title: "Property Management System (PMS)", desc: "Fokus unit, kontrak sewa, billing IPL, dan tenant relations.", href: "/artikel/apa-itu-property-management-system" },
+  { title: "CMMS untuk Maintenance Gedung", desc: "Work order teknisi, aset MEP, dan preventive maintenance.", href: "/artikel/cmms-untuk-maintenance-gedung" },
   { title: "Cara Mengelola Tagihan IPL Apartemen", desc: "Langkah dari data unit dan meter hingga rekonsiliasi.", href: "/artikel/cara-mengelola-tagihan-ipl-apartemen" },
+  { title: "Perbedaan BMS dan Property Management System", desc: "Kapan gedung butuh BMS, PMS, atau keduanya terintegrasi.", href: "/artikel/perbedaan-bms-dan-property-management-system" },
   { title: "Cara Mengelola Maintenance Gedung", desc: "Menyusun preventive maintenance, aset, dan work order.", href: "/artikel/cara-mengelola-maintenance-gedung" },
   { title: "Sistem Pengelolaan Aset Gedung", desc: "Inventarisasi aset MEP, kode aset, dan riwayat servis.", href: "/artikel/sistem-pengelolaan-aset-gedung" },
   { title: "Manfaat Aplikasi Tenant Portal", desc: "Mengurangi beban chat admin dan meningkatkan transparansi.", href: "/artikel/manfaat-aplikasi-tenant-portal" },
@@ -211,7 +238,7 @@ const goLiveSteps = [
   { n: "01", title: "Demo & Survei Gratis", text: "Coba 3 aplikasi live + kami petakan kebutuhan: jumlah unit, gedung, peran user, dan alur kerja Anda." },
   { n: "02", title: "Setup & White-Label", text: "Aplikasi disiapkan + dipasang identitas brand Anda: logo, warna, nama aplikasi, dan domain sendiri." },
   { n: "03", title: "Migrasi Data Operasional", text: "Data lama (Excel / CSV / sistem lama) kami pindahkan: penghuni, unit, tarif IPL, dan histori transaksi." },
-  { n: "04", title: "Training Pengguna Aplikasi", text: "Admin, finance, engineering, security, dan pengelola dilatih sampai siap pakai — onsite maupun daring." },
+  { n: "04", title: "Training Pengguna Aplikasi", text: "Building manager, tenant relation, finance, engineering, security, housekeeping, dan facility management dilatih sampai siap pakai." },
   { n: "05", title: "Go-Live Didampingi", text: "Peluncuran didampingi tim teknis agar operasional hari pertama berjalan tertib dan terukur." },
   { n: "06", title: "Support & Pengembangan", text: "Bantuan remote harian + kunjungan teknisi terjadwal hingga 20x/bulan, serta opsi custom modul lanjutan." },
 ];
@@ -267,32 +294,38 @@ const liveDemos = [
 ];
 
 const supportTypes = [
-  { n: "01", title: "Migrasi Data", text: "Pindahkan data unit, penghuni, tarif, dan histori dari sistem lama, Excel, CSV, atau Google Sheets tanpa input ulang.", points: ["Pemetaan & pembersihan data", "Verifikasi setelah migrasi", "Pendampingan awal"] },
-  { n: "02", title: "Pelatihan Tim & Onboarding", text: "Latih admin, finance, engineering, dan pengelola sampai menguasai alur aplikasi di lapangan.", points: ["Sesi online atau onsite", "Panduan penggunaan per peran", "Pendampingan hari pertama go-live"] },
+  { n: "01", title: "Migrasi Data", text: "Pindahkan data unit, penghuni, tarif, dan histori dari sistem lama, Excel, CSV, atau Google Sheets tanpa input ulang.", points: ["Pemetaan & pembersihan data", "Verifikasi bersama finance & admin", "Pendampingan awal"] },
+  { n: "02", title: "Pelatihan Tim & Onboarding", text: "Latih building manager, tenant relation, finance, engineering, security, housekeeping, dan facility management sampai menguasai alur kerja.", points: ["Sesi online atau onsite", "Panduan penggunaan per peran", "Pendampingan hari pertama go-live"] },
   { n: "03", title: "Custom Module & Integrasi", text: "Tambahkan modul atau integrasi khusus agar aplikasi mengikuti SOP bisnis dan pelaporan perusahaan Anda.", points: ["Modul baru terintegrasi", "Estimasi & ruang lingkup jelas", "Pengembangan bertahap"] },
 ];
 
 const scenarios = [
   {
-    segment: "Pengelola Apartemen & P3SRS",
-    before: "Data unit, meter air/listrik, dan tagihan IPL tersebar di beberapa file Excel; keluhan penghuni menumpuk di WhatsApp tanpa status yang jelas.",
-    after: "Unit, meter, billing IPL, QRIS/VA, serta tiket keluhan terhubung dalam satu sistem sehingga admin, teknisi, dan penghuni melihat status yang sama.",
+    segment: "Studi Kasus Blueprint · Apartemen 2 Tower",
+    profile: "±600 unit hunian · Tim tenant relation, finance & engineering",
+    before: "Data unit, meter air/listrik, dan tagihan IPL tersebar di file Excel; keluhan penghuni menumpuk di WhatsApp tanpa status tindak lanjut.",
+    process: "Hari 1–2 migrasi data unit & tarif IPL; Hari 3–4 setup BMS Tenant & BMS Support; Hari 5–7 training tim & pendampingan tagihan periode pertama.",
+    after: "Unit, meter, billing IPL, QRIS/VA, serta tiket keluhan terhubung dalam satu sistem; building manager memantau status work order dan aging piutang real-time.",
     href: "/aplikasi-pengelolaan-apartemen",
-    cta: "Solusi apartemen",
+    cta: "Lihat solusi apartemen",
   },
   {
-    segment: "Gedung Perkantoran & Komersial",
-    before: "Koordinasi work order antar shift engineering, housekeeping, dan vendor perawatan MEP sulit diaudit saat pemeriksaan manajemen.",
-    after: "Setiap aset memiliki kode, jadwal preventive maintenance, checklist inspeksi, dan riwayat work order terdokumentasi rapi.",
+    segment: "Studi Kasus Blueprint · Gedung Perkantoran",
+    profile: "Gedung komersial 18 lantai · Tim facility management, engineering, housekeeping & security",
+    before: "Koordinasi work order antar shift engineering, checklist kebersihan housekeeping, dan log patroli security masih memakai formulir kertas terpisah.",
+    process: "Pemetaan master aset MEP & zona lantai; aktivasi checklist PM & patroli di BMS Support; pelatihan komandan regu, teknisi, dan supervisor facility.",
+    after: "Setiap aset memiliki kode, jadwal preventive maintenance, checklist kebersihan/keamanan digital, dan laporan siap audit manajemen.",
     href: "/solusi/perkantoran",
-    cta: "Solusi perkantoran",
+    cta: "Lihat solusi perkantoran",
   },
   {
-    segment: "Konsultan Properti Multi-Site",
-    before: "Mengelola banyak gedung dengan sistem berbeda membuat konsolidasi laporan sulit dan identitas brand perusahaan konsultan tidak menonjol.",
-    after: "Satu platform multi-site dengan isolasi data per gedung, kontrol akses per peran, dan aplikasi white-label berbrand perusahaan sendiri.",
+    segment: "Studi Kasus Blueprint · Konsultan Multi-Site",
+    profile: "Portofolio 5 properti · Building manager & tim konsultan pusat",
+    before: "Mengelola banyak gedung dengan sistem berbeda menyulitkan konsolidasi laporan lintas properti dan tidak menonjolkan brand konsultan.",
+    process: "Setup arsitektur multi-site dengan isolasi data per gedung, konfigurasi white-label logo & domain perusahaan, serta hak akses per jabatan.",
+    after: "Satu platform untuk seluruh site klien dengan standar SOP seragam, identitas brand milik konsultan, dan rekap operasional terpusat.",
     href: "/software-building-management",
-    cta: "Arsitektur multi-site",
+    cta: "Lihat arsitektur multi-site",
   },
 ];
 
@@ -572,17 +605,19 @@ export default function HomePage() {
 
       <section className="section testimonial-section">
         <div className="container">
-          <div className="section-heading"><div><Eyebrow>SKENARIO IMPLEMENTASI</Eyebrow><h2>Bagaimana sistem bekerja<br /><span>di tiap jenis properti.</span></h2></div><p>Ilustrasi perubahan alur kerja sebelum dan sesudah implementasi (ilustrasi skenario operasional, bukan klaim pelanggan).</p></div>
+          <div className="section-heading"><div><Eyebrow>BUKTI &amp; STUDI KASUS IMPLEMENTASI</Eyebrow><h2>Alur implementasi dan hasil<br /><span>di tiap tipe properti.</span></h2></div><p>Blueprint studi kasus implementasi berdasarkan skenario operasional gedung (ilustrasi proses &amp; dampak alur kerja, bukan klaim pelanggan komersial).</p></div>
           <div className="testimonial-grid">
             {scenarios.map((item) => (
               <article className="testimonial-card scenario-card" key={item.segment}>
                 <span className="scenario-badge">{item.segment}</span>
+                <p className="scenario-profile">{item.profile}</p>
                 <div className="scenario-compare">
-                  <div><small>SEBELUMNYA</small><p>{item.before}</p></div>
-                  <div><small>DENGAN SISTEMGEDUNG</small><p>{item.after}</p></div>
+                  <div><small>TANTANGAN AWAL</small><p>{item.before}</p></div>
+                  <div><small>PROSES IMPLEMENTASI</small><p>{item.process}</p></div>
+                  <div><small>HASIL OPERASIONAL</small><p>{item.after}</p></div>
                 </div>
                 <div className="scenario-foot">
-                  <span>Ilustrasi skenario</span>
+                  <span>Blueprint implementasi</span>
                   <Link href={item.href}>{item.cta} <span>→</span></Link>
                 </div>
               </article>

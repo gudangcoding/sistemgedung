@@ -46,7 +46,17 @@ export default async function ArticlePage({ params }: Props) {
   const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
 
-  const otherArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
+  const explicitRelated = (article.relatedArticles ?? [])
+    .map((item) => {
+      const target = articles.find((entry) => entry.slug === item.slug);
+      return target ? { ...target, customLabel: item.label } : undefined;
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== undefined);
+  const fallbackRelated = articles
+    .filter((item) => item.slug !== article.slug && !explicitRelated.some((r) => r.slug === item.slug))
+    .slice(0, Math.max(0, 2 - explicitRelated.length))
+    .map((entry) => ({ ...entry, customLabel: entry.title }));
+  const otherArticles = [...explicitRelated, ...fallbackRelated];
 
   return (
     <article className="article-detail">
@@ -122,7 +132,7 @@ export default async function ArticlePage({ params }: Props) {
               {otherArticles.map((related) => (
                 <Link className="read-also-card" href={`/artikel/${related.slug}`} key={related.slug}>
                   <span>{related.category}</span>
-                  <h3>{related.title}</h3>
+                  <h3>{related.customLabel}</h3>
                   <p>{related.summary}</p>
                   <b>Baca panduan <span>↗</span></b>
                 </Link>

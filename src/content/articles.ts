@@ -7,6 +7,7 @@ export type Article = {
   readTime: string;
   keywords?: string[];
   relatedSolutions?: { href: string; label: string }[];
+  relatedArticles?: { slug: string; label: string }[];
   sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
 };
 
@@ -239,6 +240,11 @@ export const articles: Article[] = [
       { href: "/aplikasi-building-management", label: "Aplikasi building management" },
       { href: "/software-building-management", label: "Software building management" },
     ],
+    relatedArticles: [
+      { slug: "apa-itu-facility-management-system", label: "Apa itu Facility Management System (FMS)?" },
+      { slug: "apa-itu-property-management-system", label: "Apa itu Property Management System (PMS)?" },
+      { slug: "cmms-untuk-maintenance-gedung", label: "CMMS untuk maintenance gedung" },
+    ],
     sections: [
       {
         heading: "Pengertian Building Management System dalam konteks operasional properti",
@@ -292,6 +298,11 @@ export const articles: Article[] = [
       { href: "/aplikasi-manajemen-gedung", label: "Aplikasi manajemen gedung" },
       { href: "/solusi/apartemen", label: "Software property management apartemen" },
     ],
+    relatedArticles: [
+      { slug: "apa-itu-building-management-system", label: "Apa itu Building Management System (BMS)?" },
+      { slug: "apa-itu-facility-management-system", label: "Apa itu Facility Management System (FMS)?" },
+      { slug: "apa-itu-property-management-system", label: "Panduan Property Management System (PMS)" },
+    ],
     sections: [
       {
         heading: "Mengapa dua istilah ini sering tertukar di Indonesia?",
@@ -342,7 +353,12 @@ export const articles: Article[] = [
     ],
     relatedSolutions: [
       { href: "/sistem-billing-apartemen", label: "Sistem billing apartemen" },
+      { href: "/software-billing-apartemen", label: "Software billing apartemen" },
       { href: "/fitur/tagihan-ipl-apartemen", label: "Aplikasi tagihan IPL apartemen" },
+    ],
+    relatedArticles: [
+      { slug: "apa-itu-property-management-system", label: "Property Management System (PMS) untuk billing" },
+      { slug: "manfaat-aplikasi-tenant-portal", label: "Manfaat aplikasi tenant portal" },
     ],
     sections: [
       {
@@ -489,7 +505,12 @@ export const articles: Article[] = [
     ],
     relatedSolutions: [
       { href: "/aplikasi-portal-tenant", label: "Aplikasi portal tenant" },
+      { href: "/aplikasi-tenant-apartemen", label: "Aplikasi tenant apartemen" },
       { href: "/fitur/keluhan-penghuni-apartemen", label: "Sistem keluhan penghuni" },
+    ],
+    relatedArticles: [
+      { slug: "cara-mengelola-tagihan-ipl-apartemen", label: "Cara mengelola tagihan IPL apartemen" },
+      { slug: "apa-itu-property-management-system", label: "Peran PMS dalam layanan tenant" },
     ],
     sections: [
       {
@@ -520,6 +541,180 @@ export const articles: Article[] = [
         heading: "Tips mendorong adopsi portal tenant di kalangan penghuni",
         paragraphs: [
           "Mulailah dengan mengintegrasikan informasi paling sering dicari penghuni—yaitu rincian tagihan bulanan dan pengajuan keluhan—lalu sertakan panduan singkat pada saat onboarding atau serah terima unit. Dengan antarmuka yang sederhana seperti BMS Tenant, penghuni lebih cepat terbiasa menggunakan portal resmi gedung.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "apa-itu-facility-management-system",
+    imageSlug: "facility-management-aset-dan-teknisi",
+    category: "FACILITY MANAGEMENT",
+    title: "Facility Management System (FMS): pengertian, ruang lingkup, dan manfaatnya",
+    summary: "Memahami cara Facility Management System menyatukan pemeliharaan aset, engineering, housekeeping, security, vendor, dan ruang kerja gedung.",
+    readTime: "6 menit",
+    keywords: [
+      "facility management system",
+      "apa itu facility management system",
+      "aplikasi facility management gedung",
+      "sistem manajemen fasilitas gedung",
+    ],
+    relatedSolutions: [
+      { href: "/aplikasi-manajemen-gedung", label: "Aplikasi manajemen gedung" },
+      { href: "/aplikasi-pengelolaan-aset", label: "Aplikasi pengelolaan aset" },
+      { href: "/aplikasi-housekeeping", label: "Aplikasi housekeeping" },
+      { href: "/aplikasi-security-gedung", label: "Aplikasi security gedung" },
+    ],
+    relatedArticles: [
+      { slug: "apa-itu-building-management-system", label: "Apa itu Building Management System (BMS)?" },
+      { slug: "cmms-untuk-maintenance-gedung", label: "CMMS untuk maintenance gedung" },
+      { slug: "sistem-pengelolaan-aset-gedung", label: "Sistem pengelolaan aset gedung" },
+    ],
+    sections: [
+      {
+        heading: "Pengertian Facility Management System (FMS)",
+        paragraphs: [
+          "Facility Management System (FMS) adalah perangkat lunak untuk mengelola seluruh operasional fisik, layanan pendukung, dan aset di dalam gedung agar lingkungan kerja maupun hunian tetap aman, bersih, dan berfungsi optimal.",
+          "Jika Property Management System (PMS) berfokus pada transaksi unit, sewa, dan tagihan tenant, maka FMS berfokus pada keberlangsungan fasilitas gedung itu sendiri—mulai dari tim engineering, housekeeping, security, hingga pengelolaan vendor.",
+        ],
+      },
+      {
+        heading: "Cakupan utama di dalam Facility Management System",
+        paragraphs: [
+          "Pada apartemen, gedung perkantoran, maupun kawasan komersial, implementasi FMS umumnya mencakup lima pilar operasional yang saling berinteraksi:",
+        ],
+        bullets: [
+          "Manajemen Aset & Ruang: inventarisasi peralatan MEP, penempatan lantai/zona, dan kartu riwayat aset.",
+          "Engineering & Preventive Maintenance (CMMS): work order perbaikan serta jadwal inspeksi berkala lift, chiller, genset, dan pompa.",
+          "Housekeeping & Kebersihan: jadwal pembersihan area publik, checklist inspeksi per zona, dan pelaporan temuan kerusakan.",
+          "Security & Akses Pengunjung: patroli pos jaga, log kejadian harian, dan kontrol akses tamu atau kontraktor fit-out.",
+          "Vendor & Inventori: pemakaian suku cadang perawatan, pengadaan barang, serta evaluasi pekerjaan kontraktor eksternal.",
+        ],
+      },
+      {
+        heading: "Hubungan antara FMS, BMS, PMS, dan CMMS",
+        paragraphs: [
+          "Dalam praktik operasional gedung di Indonesia, keempat sistem tersebut sering diintegrasikan ke dalam satu platform Building Management System (BMS) terpadu. Komponen CMMS menangani work order dan pemeliharaan aset; komponen FMS memperluasnya ke housekeeping, security, dan vendor; sementara komponen PMS mengelola tenancy, IPL, dan portal penghuni.",
+          "Dengan menyatukan seluruhnya di SistemGedung, pengelola tidak perlu membeli aplikasi terpisah untuk tiap divisi atau memindahkan data secara manual antar sistem.",
+        ],
+      },
+      {
+        heading: "Indikator keberhasilan penerapan FMS di gedung",
+        paragraphs: [
+          "Penerapan FMS yang efektif terlihat dari berkurangnya gangguan fasilitas berulang, jelasnya pembagian tugas lintas shift antara engineering, housekeeping, dan security, serta tersedianya laporan audit operasional bagi building manager maupun komite pengelola.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "apa-itu-property-management-system",
+    imageSlug: "digitalisasi-operasional-apartemen",
+    category: "PROPERTY MANAGEMENT",
+    title: "Property Management System (PMS) untuk apartemen dan gedung komersial",
+    summary: "Panduan peran PMS dalam mengelola data unit, kontrak sewa tenant, tagihan IPL, pembayaran, deposit, dan komunikasi penghuni.",
+    readTime: "6 menit",
+    keywords: [
+      "property management system",
+      "apa itu property management system",
+      "software manajemen properti",
+      "pms apartemen dan gedung",
+    ],
+    relatedSolutions: [
+      { href: "/aplikasi-pengelolaan-apartemen", label: "Aplikasi pengelolaan apartemen" },
+      { href: "/software-billing-apartemen", label: "Software billing apartemen" },
+      { href: "/aplikasi-tenant-apartemen", label: "Aplikasi tenant apartemen" },
+    ],
+    relatedArticles: [
+      { slug: "perbedaan-bms-dan-property-management-system", label: "Perbedaan BMS dan Property Management System" },
+      { slug: "cara-mengelola-tagihan-ipl-apartemen", label: "Cara mengelola tagihan IPL apartemen" },
+      { slug: "manfaat-aplikasi-tenant-portal", label: "Manfaat aplikasi tenant portal" },
+    ],
+    sections: [
+      {
+        heading: "Apa itu Property Management System (PMS) dalam pengelolaan gedung?",
+        paragraphs: [
+          "Property Management System (PMS) adalah sistem informasi yang membantu pemilik properti, developer, P3SRS, dan konsultan pengelola mengatur aspek administratif serta finansial dari unit yang dikelola. Fokus utamanya adalah relasi antara unit, penghuni atau tenant korporat, kewajiban iuran atau sewa, dan pencatatan keuangan.",
+        ],
+      },
+      {
+        heading: "Proses inti yang dijalankan oleh PMS",
+        paragraphs: [
+          "Sebuah PMS yang dirancang khusus untuk apartemen dan gedung perkantoran di Indonesia minimal harus mendukung alur kerja berikut:",
+        ],
+        bullets: [
+          "Master Unit & Tenancy: data tower, lantai, tipe/luas unit, pemilik, penyewa, tanggal serah terima, dan masa berlaku sewa.",
+          "Billing IPL, Sewa & Utilitas: penyusunan tagihan iuran pengelolaan, sinking fund, serta pemakaian air dan listrik dari meter.",
+          "Pembayaran & Deposit: integrasi Virtual Account/QRIS, pencatatan deposit fit-out atau sewa, serta pelacakan aging piutang.",
+          "Layanan Tenant & Komunikasi: portal mandiri untuk melihat invoice, mengirim keluhan, serta menerima pengumuman gedung.",
+        ],
+      },
+      {
+        heading: "Mengapa PMS saja sering belum cukup bagi building manager?",
+        paragraphs: [
+          "Di banyak gedung, kendala terbesar bukan hanya saat menerbitkan tagihan, tetapi setelah keluhan masuk: siapa teknisi yang bertugas, aset apa yang rusak, apakah suku cadang tersedia, dan kapan selesai. Karena itu, PMS modern perlu terhubung langsung dengan modul engineering/CMMS, housekeeping, dan security dalam satu ekosistem BMS.",
+        ],
+      },
+      {
+        heading: "Kesiapan multi-site untuk konsultan properti",
+        paragraphs: [
+          "Bagi perusahaan manajemen properti yang mengelola beberapa gedung sekaligus, PMS terintegrasi harus menyediakan isolasi data per site, kontrol akses berbasis peran (building manager, finance, tenant relation), serta opsi white-label dengan brand perusahaan sendiri.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cmms-untuk-maintenance-gedung",
+    imageSlug: "checklist-preventive-maintenance",
+    category: "CMMS & MAINTENANCE",
+    title: "CMMS untuk maintenance gedung: work order, aset MEP, dan preventive maintenance",
+    summary: "Mengenal Computerized Maintenance Management System (CMMS) sebagai mesin penggerak tim engineering dalam menjaga keandalan fasilitas gedung.",
+    readTime: "7 menit",
+    keywords: [
+      "cmms untuk maintenance gedung",
+      "apa itu cmms",
+      "software maintenance gedung",
+      "aplikasi engineering gedung",
+    ],
+    relatedSolutions: [
+      { href: "/aplikasi-maintenance-gedung", label: "Aplikasi maintenance gedung" },
+      { href: "/aplikasi-engineering-gedung", label: "Aplikasi engineering gedung" },
+      { href: "/aplikasi-pengelolaan-aset", label: "Aplikasi pengelolaan aset" },
+    ],
+    relatedArticles: [
+      { slug: "cara-mengelola-maintenance-gedung", label: "Cara mengelola maintenance gedung" },
+      { slug: "sistem-pengelolaan-aset-gedung", label: "Sistem pengelolaan aset gedung" },
+      { slug: "apa-itu-facility-management-system", label: "Apa itu Facility Management System (FMS)?" },
+    ],
+    sections: [
+      {
+        heading: "Apa itu CMMS dalam operasional gedung?",
+        paragraphs: [
+          "CMMS (Computerized Maintenance Management System) adalah perangkat lunak yang dirancang khusus untuk mengatur, melacak, dan mendokumentasikan seluruh aktivitas pemeliharaan peralatan dan fasilitas gedung. Di lingkungan apartemen dan perkantoran, CMMS menjadi sistem kerja utama bagi chief engineer dan teknisi MEP.",
+          "Tanpa CMMS, riwayat perbaikan chiller, genset, pompa, dan lift biasanya tercecer di buku log ruang mesin atau grup pesan singkat, sehingga sulit diaudit ketika terjadi kerusakan berulang.",
+        ],
+      },
+      {
+        heading: "Komponen penting CMMS untuk tim engineering gedung",
+        paragraphs: [
+          "Agar efektif dipakai di lapangan, implementasi CMMS harus menghubungkan empat hal dalam satu alur kerja:",
+        ],
+        bullets: [
+          "Master Aset & Lokasi: setiap mesin dan panel memiliki kode unik, lokasi lantai/ruang, spesifikasi, dan histori perbaikan.",
+          "Jadwal Preventive Maintenance (PM): pengingat otomatis untuk inspeksi harian, mingguan, dan bulanan beserta checklist teknis.",
+          "Manajemen Work Order (Corrective): tiket dari keluhan tenant atau temuan inspeksi langsung menjadi tugas teknisi berprioritas.",
+          "Suku Cadang & Vendor: pencatatan pemakaian material dari inventori serta pemantauan kontrak servis vendor eksternal.",
+        ],
+      },
+      {
+        heading: "Cara kerja CMMS di lapangan lewat aplikasi mobile BMS Support",
+        paragraphs: [
+          "Teknisi gedung jarang bekerja di depan meja komputer. Melalui aplikasi lapangan seperti BMS Support, teknisi membuka daftar work order dan jadwal PM langsung dari tablet atau ponsel, mengisi checklist pemeriksaan di ruang mesin, melampirkan foto hasil kerja, dan menutup tiket secara real-time.",
+          "Status penyelesaian tersebut otomatis terpantau oleh building manager, admin, dan—untuk keluhan penghuni—terlihat progresnya di portal tenant.",
+        ],
+      },
+      {
+        heading: "Integrasi CMMS dengan BMS, FMS, dan Billing IPL",
+        paragraphs: [
+          "Keunggulan memakai CMMS yang sudah menjadi bagian dari BMS SistemGedung adalah tidak adanya sekat data. Laporan keluhan dari penghuni di BMS Tenant otomatis menjadi work order di CMMS, dan biaya perbaikan atau pemakaian material tertentu dapat ditinjau oleh divisi finance dalam satu ekosistem yang sama.",
         ],
       },
     ],

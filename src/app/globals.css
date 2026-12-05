@@ -615,6 +615,7 @@ body:has(.portal-app) main{min-height:100vh}
 .report-preview-table td{padding:9px 10px;border-top:1px solid #edf0ea;color:#31463c;font-size:11px}
 .scenario-card{justify-content:flex-start;gap:16px}
 .scenario-badge{display:inline-flex;width:fit-content;padding:4px 8px;background:#e9f4dc;color:#417849;font-size:9px;font-weight:700;letter-spacing:.6px}
+.scenario-profile{margin:0!important;font-size:11px!important;font-weight:700;color:#243b35!important}
 .scenario-compare{display:grid;gap:12px}
 .scenario-compare small{display:block;font-size:8px;letter-spacing:1px;color:#8a9a8e;font-weight:700;margin-bottom:3px}
 .scenario-compare p{margin:0;color:#415149;font-size:12px;line-height:1.65}
